@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>GlideDrop: Direct File Sharing for Android, macOS, and Windows</title>
+  <meta name="description"
+    content="GlideDrop transfers files, photos, videos, links, and notes directly between Android, macOS, and Windows without cloud servers, cables, or file size limits.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://jakharamit44.github.io/glidedrop/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GlideDrop">
+  <meta property="og:title" content="GlideDrop: Direct File Sharing for Android, macOS, and Windows">
+  <meta property="og:description"
+    content="Fast peer-to-peer file sharing between Android, macOS, and Windows at ~100 MB/s without cloud uploads, USB cables, or size limits.">
+  <meta property="og:url" content="https://jakharamit44.github.io/glidedrop/">
+  <meta property="og:image" content="https://jakharamit44.github.io/glidedrop/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GlideDrop directional wing emblem and key specifications">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GlideDrop: Direct File Sharing for Android, macOS, and Windows">
+  <meta name="twitter:description"
+    content="Send files directly between Android, macOS, and Windows without cloud accounts, USB cables, or file size limits.">
+  <meta name="twitter:image" content="https://jakharamit44.github.io/glidedrop/og-image.png">
+  <meta name="twitter:image:alt" content="GlideDrop directional wing emblem and key specifications">
+  <meta name="google-site-verification" content="ZfjkoJVb3_nkpyA_nXwogwJssYa-WpRgMVHEFQSscKs" />
+
+  <script id="ld-json-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://jakharamit44.github.io/glidedrop/#software",
+        "name": "GlideDrop",
+        "alternateName": "GlideDrop for Android, macOS, and Windows",
+        "description": "Direct peer-to-peer file sharing across Android, macOS, and Windows with encrypted direct wireless links, 6-digit verification codes, and unlimited file sizes.",
+        "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Peer-to-Peer File Transfer",
+        "operatingSystem": "Android 12+, macOS 13+, Windows 10/11 x64",
+        "softwareVersion": "1.0.0",
+        "datePublished": "2026-11-29",
+        "license": "https://github.com/jakharamit44/glidedrop/blob/main/LICENSE",
+        "isAccessibleForFree": true,
+        "url": "https://jakharamit44.github.io/glidedrop/",
+        "image": "https://jakharamit44.github.io/glidedrop/og-image.png",
+        "downloadUrl": [
+          "https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.0.apk",
+          "https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-Setup-v1.0.0.exe",
+          "https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.0.exe",
+          "https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.0.pkg",
+          "https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.0.dmg"
+        ],
+        "installUrl": "https://github.com/jakharamit44/glidedrop/releases/latest",
+        "releaseNotes": "https://github.com/jakharamit44/glidedrop/blob/main/CHANGELOG.md",
+        "softwareRequirements": "Android 12 (API 31) or newer; macOS 13 Ventura or newer on Apple Silicon or Intel; Windows 10/11 x64.",
+        "featureList": [
+          "Bidirectional file, photo, video, link, and text note transfer across Android, macOS, and Windows",
+          "Direct 5 GHz peer-to-peer wireless transfers (~100 MB/s) without a shared Wi-Fi router",
+          "No file size limits or cloud uploads for large 4K videos and archives",
+          "End-to-end encrypted sessions with 6-digit verification codes",
+          "Optional internet connection sharing on Android to keep macOS online during direct transfers",
+          "Optional on-device macOS summary sidecars with Privacy Guard filtering"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Amit Jakhar",
+          "url": "https://github.com/jakharamit44"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://jakharamit44.github.io/glidedrop/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I send files between Android, Mac, and Windows without USB or cloud uploads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install GlideDrop on both devices and open it. Nearby Android and macOS devices discover each other directly over Bluetooth Low Energy and negotiate an encrypted high-speed 5 GHz wireless link, while devices on the same network transfer directly over encrypted local connections."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does GlideDrop work in all directions across Android, macOS, and Windows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every platform can send and receive files, photos, videos, links, and text notes with live multi-device discovery and destination selection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a file size limit or cloud upload?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no file size limit and zero cloud upload. Multi-gigabyte files and 4K videos stream directly from device to device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my Mac lose internet during direct wireless transfers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When Android internet sharing is enabled in Settings, macOS temporarily routes web traffic through your phone during the direct transfer and automatically restores your previous network and proxy configuration afterward."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are transfers encrypted and protected against spoofing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every direct session uses ephemeral encryption keys, pinned device certificates, and a 6-digit confirmation code shown on both screens before accepting an unknown peer. Even when Auto-Accept is enabled on macOS for file payloads, Wi-Fi group joins still prompt for user confirmation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I send entire folders directly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not directly yet. Select multiple files inside a folder or create a zip archive first when moving directory trees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I handle macOS Gatekeeper when installing GlideDrop?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "First verify your downloaded GlideDrop-v1.0.0.pkg or GlideDrop-v1.0.0.dmg against SHA256SUMS.txt from the official GitHub Release. Since the macOS bundle is self-signed, use System Settings -> Privacy & Security -> Open Anyway for verified builds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the optional macOS summary feature send private keys to the cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Optional file summaries are disabled by default. When enabled, a local Privacy Guard blocks .pem, .key, .env* files, SSH keys, and API tokens from cloud upload, and local mode runs offline via Apple Vision OCR and Ollama."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #111827;
+      --bg-elev: #182234;
+      --bg-card: #1e293b;
+      --bg-card-hover: #263349;
+      --border: #2c3a52;
+      --border-strong: #3e506e;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-text: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.28);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.32);
+      --code-bg: #131c2e;
+      --radius: 10px;
+      --max-w: 1080px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f7fb;
+        --bg-elev: #ffffff;
+        --bg-card: #ffffff;
+        --bg-card-hover: #f1f5f9;
+        --border: #dbe4f0;
+        --border-strong: #bfd0e6;
+        --text: #0f172a;
+        --text-muted: #334155;
+        --text-dim: #64748b;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --accent-text: #0284c7;
+        --accent-soft: rgba(2, 132, 199, 0.08);
+        --accent-border: rgba(2, 132, 199, 0.24);
+        --emerald: #047857;
+        --emerald-soft: rgba(5, 150, 105, 0.10);
+        --emerald-border: rgba(5, 150, 105, 0.28);
+        --code-bg: #eef3f9;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      z-index: 100;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 56px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.015em;
+      margin-right: auto;
+      flex-shrink: 0;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a.nav-pill {
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 2px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .nav-links a.nav-pill:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-cta {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 12px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--accent-text);
+      background: var(--bg-card-hover);
+      text-decoration: none;
+    }
+
+    section[id] {
+      scroll-margin-top: 72px;
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav-bar {
+        flex-wrap: wrap;
+        row-gap: 8px;
+        column-gap: 12px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        min-height: 0;
+      }
+
+      .brand {
+        order: 1;
+      }
+
+      .nav-cta {
+        order: 2;
+        min-height: 36px;
+        font-size: 13px;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a.nav-pill {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 500;
+        padding: 5px 10px;
+        min-height: 34px;
+      }
+
+      .nav-links a.nav-pill:hover,
+      .nav-links a.nav-pill:focus-visible {
+        border-color: var(--border-strong);
+        background: var(--bg-card-hover);
+      }
+
+      section[id] {
+        scroll-margin-top: 120px;
+      }
+    }
+
+    .hero {
+      padding: 48px 0 40px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.05) 0%, transparent 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .hero {
+        padding: 32px 0;
+      }
+    }
+
+    .release-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin: 0 0 22px;
+      max-width: 58ch;
+      line-height: 1.6;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-text);
+    }
+
+    .hero-meta {
+      font-size: 13px;
+      color: var(--text-dim);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+    }
+
+    .proto-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .proto-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .proto-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+
+    .proto-step {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 12px;
+      padding: 9px 0;
+      align-items: start;
+    }
+
+    .proto-step+.proto-step {
+      border-top: 1px solid var(--border);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+
+    .proto-step strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 650;
+      margin-bottom: 2px;
+    }
+
+    .proto-step p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      overflow: hidden;
+    }
+
+    .spec-item {
+      padding: 14px 16px;
+      border-right: 1px solid var(--border);
+    }
+
+    .spec-item:last-child {
+      border-right: none;
+    }
+
+    @media (max-width: 820px) {
+      .spec-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .spec-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .spec-item:nth-child(1),
+      .spec-item:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 460px) {
+      .spec-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .spec-item:last-child {
+        border-bottom: none;
+      }
+    }
+
+    .metric-val {
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-text);
+      margin-bottom: 2px;
+    }
+
+    .metric-lbl {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 750;
+    }
+
+    .section-intro {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+      max-width: 66ch;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      overflow: hidden;
+    }
+
+    .spec-cell {
+      padding: 18px 20px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-cell:nth-child(3n) {
+      border-right: none;
+    }
+
+    .spec-cell:nth-last-child(-n+3) {
+      border-bottom: none;
+    }
+
+    @media (max-width: 900px) {
+      .spec-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .spec-cell:nth-child(3n) {
+        border-right: 1px solid var(--border);
+      }
+
+      .spec-cell:nth-child(2n) {
+        border-right: none;
+      }
+
+      .spec-cell:nth-last-child(-n+3) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .spec-cell:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-cell {
+        border-right: none !important;
+        border-bottom: 1px solid var(--border) !important;
+      }
+
+      .spec-cell:last-child {
+        border-bottom: none !important;
+      }
+    }
+
+    .spec-cell h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .spec-cell p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-grid>*,
+    .two-col>*,
+    .spec-grid>*,
+    .spec-strip>* {
+      min-width: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+    }
+
+    .table-compact {
+      margin-top: 12px;
+    }
+
+    .table-compact table {
+      min-width: 100%;
+    }
+
+    .mt-sm {
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text);
+      background: var(--bg-elev);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.row-highlight td {
+      background: var(--accent-soft);
+    }
+
+    td {
+      color: var(--text-muted);
+    }
+
+    td strong {
+      color: var(--text);
+    }
+
+    td.speed-val {
+      color: var(--accent-text);
+      font-weight: 650;
+    }
+
+    pre,
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--accent-text);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .code-block {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      margin: 10px 0 0;
+    }
+
+    .code-block pre {
+      margin: 0;
+      white-space: pre;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .copy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .copy-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 11px;
+      min-height: 34px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-text);
+    }
+
+    .dl-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dl-card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .dl-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .dl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .note-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .note-box strong {
+      color: var(--text);
+    }
+
+    .faq-list {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      overflow: hidden;
+    }
+
+    details.faq-item {
+      padding: 0 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    details.faq-item:last-child {
+      border-bottom: none;
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 14px 0;
+      font-weight: 600;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 46px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--accent-text);
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 36px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .footer-legal {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .footer-legal p {
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./">
+        <img src="favicon.svg" alt="GlideDrop wing emblem" width="26" height="26">
+        <span>GlideDrop</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-pill" href="#downloads">Downloads</a>
+        <a class="nav-pill" href="#comparison">Compare</a>
+        <a class="nav-pill" href="#how-it-works">Protocol</a>
+        <a class="nav-pill" href="#faq">FAQ</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/jakharamit44/glidedrop">GitHub Repo</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="release-pill" id="hero-release-badge">Latest Release (v1.0.0)</div>
+            <h1>Fast, Direct AirDrop Alternative for Android, Mac &amp; Windows</h1>
+            <p class="hero-lead">
+              Send files directly between Android, macOS, and Windows without a cloud account, USB cable, or
+              file size cap—built for off-grid 5 GHz direct transfers and high-speed local sharing.
+            </p>
+            <div class="cta-group">
+              <a id="hero-apk-btn" class="btn btn-primary"
+                href="https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.0.apk">
+                Download Android APK
+              </a>
+              <a id="hero-pkg-btn" class="btn btn-secondary"
+                href="https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.0.pkg">
+                Download macOS PKG
+              </a>
+              <a id="hero-win-btn" class="btn btn-secondary"
+                href="https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-Setup-v1.0.0.exe">
+                Download Windows EXE
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span>Open-Core Dual License</span>
+              <span>Android 12+ &middot; macOS 13+ &middot; Windows 10/11 x64</span>
+              <a id="hero-sha-link"
+                href="https://github.com/jakharamit44/glidedrop/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+            </div>
+          </div>
+
+          <aside class="proto-card" aria-label="Wireless transfer flow">
+            <div class="proto-head">
+              <span>Transfer Pipeline (Android &harr; Mac &harr; Windows)</span>
+              <span class="proto-badge">Encrypted P2P</span>
+            </div>
+            <div class="proto-step">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Instant Peer Discovery</strong>
+                <p>Devices discover each other directly over Bluetooth Low Energy or your local network without cloud accounts.</p>
+              </div>
+            </div>
+            <div class="proto-step">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Verified Encrypted Handshake</strong>
+                <p>Ephemeral session keys, pinned device identities, and 6-digit confirmation codes prevent unauthorized transfers.</p>
+              </div>
+            </div>
+            <div class="proto-step">
+              <div class="step-num">3</div>
+              <div>
+                <strong>High-Speed Direct Streaming</strong>
+                <p>Files stream directly from device to device over 5 GHz Wi-Fi Direct or LAN with zero file size caps.</p>
+              </div>
+            </div>
+            <div class="proto-step">
+              <div class="step-num">4</div>
+              <div>
+                <strong>Clean Network Restore</strong>
+                <p>macOS automatically cleans temporary direct links and restores your home Wi-Fi and proxy settings when done.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="spec-strip" aria-label="Measured specifications">
+          <div class="spec-item">
+            <div class="metric-val">~100 MB/s</div>
+            <div class="metric-lbl">5 GHz direct transfer throughput</div>
+          </div>
+          <div class="spec-item">
+            <div class="metric-val">No Size Cap</div>
+            <div class="metric-lbl">Built for 10 GB+ videos &amp; archives</div>
+          </div>
+          <div class="spec-item">
+            <div class="metric-val">3 Platforms</div>
+            <div class="metric-lbl">Android, macOS, and Windows x64</div>
+          </div>
+          <div class="spec-item">
+            <div class="metric-val">Zero Cloud</div>
+            <div class="metric-lbl">Direct device-to-device radio link</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <div class="container">
+        <h2 id="downloads-heading">Download Latest Release</h2>
+        <p class="section-intro">
+          Pre-built installers and verification checksums are published on GitHub Releases. Every transfer runs directly between your devices with zero third-party servers.
+        </p>
+
+        <div class="spec-grid">
+          <article class="dl-card">
+            <div>
+              <h3>Android App (Universal APK)</h3>
+              <p>
+                Requires Android 12 (API 31) or newer. Includes system Share Sheet support, live multi-device destination picking, and optional internet sharing during direct Mac transfers.
+              </p>
+            </div>
+            <div class="dl-actions">
+              <a id="dl-apk-btn" class="btn btn-primary"
+                href="https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.0.apk">
+                GlideDrop-v1.0.0.apk
+              </a>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div>
+              <h3>Windows x64 (Setup or Portable)</h3>
+              <p>
+                Requires Windows 10 or 11 (64-bit). Includes bundled runtime (no separate Java installation needed) and adaptive widescreen layout for laptops and monitors.
+              </p>
+            </div>
+            <div class="dl-actions">
+              <a id="dl-win-setup-btn" class="btn btn-primary"
+                href="https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-Setup-v1.0.0.exe">
+                GlideDrop-Setup-v1.0.0.exe
+              </a>
+              <a id="dl-win-port-btn" class="btn btn-secondary"
+                href="https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.0.exe">
+                GlideDrop-v1.0.0.exe (Portable)
+              </a>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div>
+              <h3>macOS App (PKG or DMG)</h3>
+              <p>
+                Requires macOS 13 Ventura or newer (Apple Silicon &amp; Intel Universal). Native SwiftUI menu bar and responsive desktop experience installed into <code>/Applications</code>.
+              </p>
+            </div>
+            <div class="dl-actions">
+              <a id="dl-pkg-btn" class="btn btn-primary"
+                href="https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.0.pkg">
+                GlideDrop-v1.0.0.pkg (Recommended)
+              </a>
+              <a id="dl-dmg-btn" class="btn btn-secondary"
+                href="https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.0.dmg">
+                GlideDrop-v1.0.0.dmg
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="note-box">
+          <strong>Verify downloads &amp; macOS Gatekeeper:</strong> Always check SHA-256 hashes against
+          <a id="note-sha-link"
+            href="https://github.com/jakharamit44/glidedrop/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> before launching any package. The macOS build is currently self-signed; once verified, open via <strong>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</strong>:
+          <div class="code-block">
+            <pre id="gatekeeper-cmd">shasum -a 256 -c SHA256SUMS.txt</pre>
+          </div>
+          <div class="copy-row">
+            <span id="copy-status" aria-live="polite"></span>
+            <button class="copy-btn" type="button" data-copy-target="gatekeeper-cmd">Copy verification command</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2>Capabilities &amp; Ecosystem Design</h2>
+        <p class="section-intro">
+          Built for fast, reliable transfers across mobile and desktop devices without cloud dependencies.
+        </p>
+
+        <div class="spec-grid">
+          <article class="spec-cell">
+            <h3>Android &harr; Mac &harr; Windows</h3>
+            <p>Send from Android's Share Sheet, drag-and-drop onto GlideDrop on Windows or macOS, pull Finder selections, or choose among multiple discovered devices.</p>
+          </article>
+          <article class="spec-cell">
+            <h3>No Shared Router Required</h3>
+            <p>Android and macOS establish an automatic 5 GHz peer-to-peer wireless link on the move—working on trains, cafes, hotels, and sets with zero router access.</p>
+          </article>
+          <article class="spec-cell">
+            <h3>Stay Online on Mac</h3>
+            <p>Opt-in Android internet sharing keeps macOS connected during direct transfers, then automatically restores your previous Mac network configuration.</p>
+          </article>
+          <article class="spec-cell">
+            <h3>Encrypted &amp; Confirmed</h3>
+            <p>Ephemeral session keys, pinned device fingerprints, and 6-digit verification codes guard every connection; Wi-Fi group switches always require explicit confirmation.</p>
+          </article>
+          <article class="spec-cell">
+            <h3>Sustained Multi-GB Streaming</h3>
+            <p>Engineered to sustain ~100 MB/s throughput across continuous 10 GB+ transfers without mid-stream stalls.</p>
+          </article>
+          <article class="spec-cell">
+            <h3>Files, Links, and Text Notes</h3>
+            <p>Transfer batches of photos, 4K videos, PDFs, APKs, web links, or quick text notes directly across devices.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <div class="container">
+        <h2>How It Compares to Alternatives</h2>
+        <p class="section-intro">
+          Comparison across network requirements, cabling, sustained throughput, and file size limits.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Same Wi-Fi Needed?</th>
+                <th>USB Cable?</th>
+                <th>Typical Speed</th>
+                <th>File Size Cap</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td><strong>GlideDrop</strong></td>
+                <td>Optional (Direct P2P or LAN)</td>
+                <td>No</td>
+                <td class="speed-val">~100 MB/s (5 GHz)</td>
+                <td>None</td>
+                <td>Cross-platform Android, macOS &amp; Windows without cloud relay</td>
+              </tr>
+              <tr>
+                <td><strong>LAN Apps (LocalSend / PairDrop)</strong></td>
+                <td>Yes (shared router or hotspot)</td>
+                <td>No</td>
+                <td>Varies by router</td>
+                <td>Usually memory/device bound</td>
+                <td>Blocked on isolated guest/corporate Wi-Fi with AP client isolation</td>
+              </tr>
+              <tr>
+                <td><strong>Quick Share / Nearby Share</strong></td>
+                <td>No (Wi-Fi Direct / BLE)</td>
+                <td>No</td>
+                <td>Fast on Android / Windows</td>
+                <td>None</td>
+                <td>No official Google Quick Share client for macOS</td>
+              </tr>
+              <tr>
+                <td><strong>Android File Transfer / MTP</strong></td>
+                <td>No</td>
+                <td>Yes</td>
+                <td>20–40 MB/s (USB 2/3)</td>
+                <td>None</td>
+                <td>Requires cable; MTP on macOS often hangs on large media folders</td>
+              </tr>
+              <tr>
+                <td><strong>Cloud Drive / Messengers</strong></td>
+                <td>Internet on both</td>
+                <td>No</td>
+                <td>Upload speed bound</td>
+                <td>2–15 GB typical limits</td>
+                <td>Uploads files to third-party servers and consumes double bandwidth</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="container">
+        <h2>Performance &amp; Optional macOS Tools</h2>
+        <p class="section-intro">
+          Built around native Rust core transport on macOS and shared Kotlin Multiplatform engines on Android and Windows.
+        </p>
+
+        <div class="two-col">
+          <article class="card">
+            <h3>Measured 5 GHz Direct Speeds</h3>
+            <p>Recorded over 5 GHz direct peer-to-peer wireless streaming between Android and macOS:</p>
+            <div class="table-wrap table-compact">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Payload</th>
+                    <th>Time</th>
+                    <th>Average Speed</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>100 MB (Photos / Docs)</td>
+                    <td>~1.0 s</td>
+                    <td class="speed-val">~98.0 MB/s</td>
+                  </tr>
+                  <tr>
+                    <td>1.50 GB (Video Clip)</td>
+                    <td>~15.2 s</td>
+                    <td class="speed-val">~98.7 MB/s</td>
+                  </tr>
+                  <tr>
+                    <td>3.00 GB (1080p Film)</td>
+                    <td>~30.5 s</td>
+                    <td class="speed-val">~98.4 MB/s</td>
+                  </tr>
+                  <tr>
+                    <td>10.0+ GB (Media Archive)</td>
+                    <td>~102.0 s</td>
+                    <td class="speed-val">~98.0 MB/s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Optional AI Summary Sidecars (Off by Default)</h3>
+            <p>
+              When opted in via macOS Settings, received files can generate companion Markdown summaries using either local on-device engines or an explicit API key you configure.
+            </p>
+            <p class="mt-sm">
+              <strong>Offline mode (no API key):</strong> Uses Apple Vision OCR on images and an optional local Ollama instance for text summaries.
+            </p>
+            <p class="mt-sm">
+              <strong>Privacy Guard:</strong> Filename rules and deep token scanning automatically block <code>.pem</code>, <code>.key</code>, <code>.env*</code>, SSH keys, and exposed secrets from cloud upload.
+            </p>
+          </article>
+        </div>
+
+        <div class="note-box">
+          <strong>Open-Core Model:</strong> Thin platform UI modules and documentation are MIT-licensed, while GlideDrop Core transport and cryptography are proprietary binary packages. See <a href="https://github.com/jakharamit44/glidedrop/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/jakharamit44/glidedrop/blob/main/SECURITY.md">Security Policy</a>.
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <p class="section-intro">Setup, speed, security, and cross-platform workflow details.</p>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How do I send files between Android, Mac, and Windows without USB or cloud uploads?</summary>
+            <p>Install GlideDrop on both devices and open it. Nearby Android and macOS devices discover each other via Bluetooth Low Energy and open a direct 5 GHz encrypted transfer channel, while Windows, macOS, and Android share directly over your local network when connected.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does GlideDrop work in every direction across platforms?</summary>
+            <p>Yes. Every device can act as both sender and receiver, with explicit destination selection when multiple devices are online.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is there a file size limit or cloud upload?</summary>
+            <p>No file size limits and zero cloud servers. Multi-gigabyte videos and large archives stream directly from storage to storage.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will my Mac lose internet during direct wireless transfers?</summary>
+            <p>With internet sharing enabled in Android Settings, macOS temporarily keeps web connectivity active through your phone during direct transfers and restores your home Wi-Fi and proxy settings cleanly afterward.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How are transfers encrypted and protected against spoofing?</summary>
+            <p>Sessions use ephemeral encryption keys, pinned device identities, and a 6-digit verification code shown on both screens before accepting an unknown peer. Even when Auto-Accept is enabled on macOS for file payloads, Wi-Fi group joins still prompt for user confirmation.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I send entire folders directly?</summary>
+            <p>Not directly yet. Select multiple files inside a folder or create a zip archive first when moving directory trees.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I handle macOS Gatekeeper warnings when installing?</summary>
+            <p>Verify <code id="faq-pkg-name">GlideDrop-v1.0.0.pkg</code> against <code>SHA256SUMS.txt</code> first, then use <strong>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</strong> for verified self-signed releases.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does the AI summary feature send private keys to the cloud?</summary>
+            <p>No. AI ingestion is off by default. When enabled, the Privacy Guard blocks <code>.pem</code>, <code>.key</code>, <code>.env*</code>, SSH keys, and files containing API tokens from cloud upload, and local mode runs offline via Apple Vision OCR and Ollama.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div id="footer-version-text">GlideDrop v1.0.0 &middot; Open-Core Dual License</div>
+      <div class="footer-links">
+        <a href="https://github.com/jakharamit44/glidedrop">GitHub</a>
+        <a href="https://github.com/jakharamit44/glidedrop/releases">Releases</a>
+        <a href="https://github.com/jakharamit44/glidedrop/blob/main/SECURITY.md">Security</a>
+        <a href="https://github.com/jakharamit44/glidedrop/blob/main/CONTRIBUTING.md">Contributing</a>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p><em>AirDrop and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions.
+          Android and Quick Share are trademarks of Google LLC. Windows is a trademark of Microsoft Corporation. GlideDrop is an independent project and is
+          not affiliated with, endorsed by, or sponsored by Apple Inc., Google LLC, or Microsoft Corporation.</em></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-copy-target]');
+      var statusEl = document.getElementById('copy-status');
+      function showStatus(btn, ok) {
+        if (statusEl) {
+          statusEl.textContent = ok ? 'Copied command to clipboard.' : 'Selected command. Press Cmd+C to copy.';
+        }
+        btn.textContent = ok ? 'Copied' : 'Selected';
+        setTimeout(function () { btn.textContent = 'Copy Terminal command'; }, 1800);
+      }
+      function selectTarget(target) {
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(target);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } catch (e) { }
+      }
+      function fallbackCopy(btn, target, txt) {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, txt.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { }
+        document.body.removeChild(ta);
+        if (!ok) {
+          selectTarget(target);
+        }
+        showStatus(btn, ok);
+      }
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (!target) return;
+          var txt = target.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              showStatus(btn, true);
+            }).catch(function () {
+              fallbackCopy(btn, target, txt);
+            });
+          } else {
+            fallbackCopy(btn, target, txt);
+          }
+        });
+      });
+    })();
+
+    (function () {
+      var REPO = 'jakharamit44/glidedrop';
+      var API_URL = 'https://api.github.com/repos/' + REPO + '/releases/latest';
+      var CACHE_KEY = 'glidedrop_latest_release_v1';
+      var CACHE_TTL_MS = 5 * 60 * 1000;
+
+      function applyReleaseData(release) {
+        if (!release || !release.tag_name) return;
+
+        var rawTag = String(release.tag_name).trim();
+        var versionTag = rawTag.charAt(0).toLowerCase() === 'v' ? rawTag : 'v' + rawTag;
+        var cleanVersion = versionTag.replace(/^v/i, '');
+        var isPreRelease = Boolean(release.prerelease);
+        var releaseLabel = isPreRelease ? ' (Pre-Release)' : ' (Public Beta)';
+
+        var baseDownload = 'https://github.com/' + REPO + '/releases/download/' + encodeURIComponent(rawTag);
+        var assets = Array.isArray(release.assets) ? release.assets : [];
+
+        function isTrustedReleaseUrl(url) {
+          return typeof url === 'string' && url.indexOf('https://github.com/' + REPO + '/releases/download/') === 0;
+        }
+
+        function findAsset(ext, exactName) {
+          for (var i = 0; i < assets.length; i++) {
+            var asset = assets[i];
+            if (!asset || !asset.name || !isTrustedReleaseUrl(asset.browser_download_url)) continue;
+            if (exactName && asset.name === exactName) {
+              return { name: asset.name, url: asset.browser_download_url };
+            }
+            if (ext && asset.name.toLowerCase().endsWith(ext)) {
+              return { name: asset.name, url: asset.browser_download_url };
+            }
+          }
+          return null;
+        }
+
+        var apkAsset = findAsset('.apk') || {
+          name: 'GlideDrop-' + versionTag + '.apk',
+          url: baseDownload + '/GlideDrop-' + versionTag + '.apk'
+        };
+        var winSetupAsset = findAsset(null, 'GlideDrop-Setup-' + versionTag + '.exe') || {
+          name: 'GlideDrop-Setup-' + versionTag + '.exe',
+          url: baseDownload + '/GlideDrop-Setup-' + versionTag + '.exe'
+        };
+        var winPortAsset = findAsset(null, 'GlideDrop-' + versionTag + '.exe') || {
+          name: 'GlideDrop-' + versionTag + '.exe',
+          url: baseDownload + '/GlideDrop-' + versionTag + '.exe'
+        };
+        var pkgAsset = findAsset('.pkg') || {
+          name: 'GlideDrop-' + versionTag + '.pkg',
+          url: baseDownload + '/GlideDrop-' + versionTag + '.pkg'
+        };
+        var dmgAsset = findAsset('.dmg') || {
+          name: 'GlideDrop-' + versionTag + '.dmg',
+          url: baseDownload + '/GlideDrop-' + versionTag + '.dmg'
+        };
+        var shaAsset = findAsset(null, 'SHA256SUMS.txt') || {
+          name: 'SHA256SUMS.txt',
+          url: baseDownload + '/SHA256SUMS.txt'
+        };
+
+        var heroBadge = document.getElementById('hero-release-badge');
+        if (heroBadge) heroBadge.textContent = 'Release ' + versionTag + releaseLabel;
+
+        var downloadsHeading = document.getElementById('downloads-heading');
+        if (downloadsHeading) downloadsHeading.textContent = 'Download Release ' + versionTag;
+
+        var heroApkBtn = document.getElementById('hero-apk-btn');
+        if (heroApkBtn) heroApkBtn.href = apkAsset.url;
+
+        var heroPkgBtn = document.getElementById('hero-pkg-btn');
+        if (heroPkgBtn) heroPkgBtn.href = pkgAsset.url;
+
+        var heroWinBtn = document.getElementById('hero-win-btn');
+        if (heroWinBtn) heroWinBtn.href = winSetupAsset.url;
+
+        var dlApkBtn = document.getElementById('dl-apk-btn');
+        if (dlApkBtn) {
+          dlApkBtn.href = apkAsset.url;
+          dlApkBtn.textContent = apkAsset.name;
+        }
+
+        var dlWinSetupBtn = document.getElementById('dl-win-setup-btn');
+        if (dlWinSetupBtn) {
+          dlWinSetupBtn.href = winSetupAsset.url;
+          dlWinSetupBtn.textContent = winSetupAsset.name;
+        }
+
+        var dlWinPortBtn = document.getElementById('dl-win-port-btn');
+        if (dlWinPortBtn) {
+          dlWinPortBtn.href = winPortAsset.url;
+          dlWinPortBtn.textContent = winPortAsset.name + ' (Portable)';
+        }
+
+        var dlPkgBtn = document.getElementById('dl-pkg-btn');
+        if (dlPkgBtn) {
+          dlPkgBtn.href = pkgAsset.url;
+          dlPkgBtn.textContent = pkgAsset.name + ' (Recommended)';
+        }
+
+        var dlDmgBtn = document.getElementById('dl-dmg-btn');
+        if (dlDmgBtn) {
+          dlDmgBtn.href = dmgAsset.url;
+          dlDmgBtn.textContent = dmgAsset.name;
+        }
+
+        var heroShaLink = document.getElementById('hero-sha-link');
+        if (heroShaLink) heroShaLink.href = shaAsset.url;
+
+        var noteShaLink = document.getElementById('note-sha-link');
+        if (noteShaLink) noteShaLink.href = shaAsset.url;
+
+        var faqPkgName = document.getElementById('faq-pkg-name');
+        if (faqPkgName) faqPkgName.textContent = pkgAsset.name;
+
+        var footerText = document.getElementById('footer-version-text');
+        if (footerText) {
+          footerText.textContent = 'GlideDrop ' + versionTag + ' \u00B7 Open-Core Dual License';
+        }
+
+        var schemaEl = document.getElementById('ld-json-schema');
+        if (schemaEl) {
+          try {
+            var schema = JSON.parse(schemaEl.textContent);
+            if (schema && Array.isArray(schema['@graph'])) {
+              for (var j = 0; j < schema['@graph'].length; j++) {
+                var node = schema['@graph'][j];
+                if (node['@type'] === 'SoftwareApplication') {
+                  node.softwareVersion = cleanVersion;
+                  if (release.published_at) {
+                    node.datePublished = release.published_at.split('T')[0];
+                  }
+                  node.downloadUrl = [apkAsset.url, winSetupAsset.url, winPortAsset.url, pkgAsset.url, dmgAsset.url];
+                  break;
+                }
+              }
+              schemaEl.textContent = JSON.stringify(schema);
+            }
+          } catch (e) { }
+        }
+      }
+
+      try {
+        var cachedRaw = sessionStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          var cached = JSON.parse(cachedRaw);
+          if (cached && cached.data && (Date.now() - cached.ts < CACHE_TTL_MS)) {
+            applyReleaseData(cached.data);
+            return;
+          }
+        }
+      } catch (e) { }
+
+      fetch(API_URL, {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('GitHub API status ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          applyReleaseData(data);
+          try {
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
+          } catch (e) { }
+        })
+        .catch(function () {
+          // Retain static HTML fallback on rate limit or network failure
+        });
+    })();
+  </script>
+</body>
+
+</html>

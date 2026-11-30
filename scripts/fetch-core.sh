@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+VERSION="${GLIDEDROP_CORE_VERSION:-$(cat "$ROOT_DIR/VERSION" 2>/dev/null || echo "1.0.0")}"
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --version)
+      shift
+      if [ "$#" -eq 0 ] || [ -z "${1:-}" ]; then
+        echo "[-] ERROR: --version requires a value" >&2
+        exit 1
+      fi
+      VERSION="$1"
+      ;;
+    -h|--help)
+      cat << 'USAGE'
+Usage: ./scripts/fetch-core.sh [--version <version>]
+
+Downloads the compiled GlideDrop Core package (macOS Universal CLI + JNI,
+Android arm64/x86_64 JNI .so, and JVM Core JAR) from GitHub Releases, verifies
+archive and manifest SHA-256 digests, and installs it under packages/glidedrop-core/.
+USAGE
+      exit 0
+      ;;
+    *)
+      echo "[-] ERROR: Unknown argument: $1" >&2
+      exit 1
+      ;;
+  esac
+  shift
+done
+
+ARCHIVE_NAME="glidedrop-core-v${VERSION}-macos-universal.tar.gz"
+SHA_NAME="${ARCHIVE_NAME}.sha256"
+BASE_URL="${GLIDEDROP_CORE_BASE_URL:-https://github.com/jakharamit44/glidedrop/releases/download/v${VERSION}}"
+
+PKG_DIR="$ROOT_DIR/packages/glidedrop-core"
+OUT_BIN="$PKG_DIR/bin/macos-universal/glidedrop-transport"
+
+TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/glidedrop-fetch-core.XXXXXX")"
+trap 'rm -rf "$TMP_DIR"' EXIT INT TERM
+
+echo "[+] Downloading ${ARCHIVE_NAME} from ${BASE_URL}..."
+curl -fsSL --proto '=https' --tlsv1.2 "${BASE_URL}/${ARCHIVE_NAME}" -o "${TMP_DIR}/${ARCHIVE_NAME}"
+curl -fsSL --proto '=https' --tlsv1.2 "${BASE_URL}/${SHA_NAME}" -o "${TMP_DIR}/${SHA_NAME}"
+
+echo "[+] Verifying archive SHA-256..."
+(cd "$TMP_DIR" && shasum -a 256 -c "$SHA_NAME")
+
+EXTRACT_DIR="${TMP_DIR}/extract"
+mkdir -p "$EXTRACT_DIR"
+tar -C "$EXTRACT_DIR" -xzf "${TMP_DIR}/${ARCHIVE_NAME}"
+
+STAGED_MANIFEST="${EXTRACT_DIR}/manifest.json"
+if [ ! -f "$STAGED_MANIFEST" ]; then
+  echo "[-] ERROR: Core archive is missing manifest.json." >&2
+  exit 1
+fi
+
+python3 - "$STAGED_MANIFEST" "$EXTRACT_DIR" "$PKG_DIR" << 'PYEOF'
+import hashlib
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+manifest_path, extract_dir_s, pkg_dir_s = sys.argv[1:4]
+extract_dir = Path(extract_dir_s).resolve()
+pkg_dir = Path(pkg_dir_s).resolve()
+data = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+artifacts = data.get("artifacts", {})
+if "macos-universal" not in artifacts:
+    raise SystemExit("[-] ERROR: manifest.json missing macos-universal artifact.")
+
+for key, meta in artifacts.items():
+    rel = meta.get("path", "")
+    expected_sha = (meta.get("sha256") or "").lower()
+    if not rel or not expected_sha or Path(rel).is_absolute() or ".." in Path(rel).parts:
+        raise SystemExit(f"[-] ERROR: Invalid artifact entry {key}: {meta}")
+    src = (extract_dir / rel).resolve()
+    if not src.is_file():
+        raise SystemExit(f"[-] ERROR: Missing staged artifact {rel} for {key}")
+    actual_sha = hashlib.sha256(src.read_bytes()).hexdigest().lower()
+    if actual_sha != expected_sha:
+        raise SystemExit(f"[-] ERROR: SHA-256 mismatch for {key}: {actual_sha} != {expected_sha}")
+    dest = (pkg_dir / rel).resolve()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dest)
+    mode = 0o755 if rel.startswith(("bin/", "jni/")) else 0o644
+    os.chmod(dest, mode)
+    print(f"[+] Installed {key}: {dest} (sha256={actual_sha})")
+PYEOF
+
+cp -f "$STAGED_MANIFEST" "$PKG_DIR/manifest.json"
+[ -f "${EXTRACT_DIR}/CORE_LICENSE" ] && cp -f "${EXTRACT_DIR}/CORE_LICENSE" "$PKG_DIR/CORE_LICENSE"
+[ -f "${EXTRACT_DIR}/README.md" ] && cp -f "${EXTRACT_DIR}/README.md" "$PKG_DIR/README.md"
+
+if [ "$(uname -s)" = "Darwin" ] && [ -x "$OUT_BIN" ]; then
+  "$OUT_BIN" --version
+fi

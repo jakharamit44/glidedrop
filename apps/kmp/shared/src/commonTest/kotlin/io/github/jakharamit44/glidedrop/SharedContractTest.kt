@@ -1,0 +1,75 @@
+package io.github.jakharamit44.glidedrop
+
+import ds.tokens.DsDarkColors
+import ds.tokens.DsLightColors
+import ds.tokens.DsMotion
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
+
+class SharedContractTest {
+
+    @Test
+    fun middleTruncatePreservesExtensionAndHandlesBoundaries() {
+        assertEquals("short.txt", middleTruncateShared("short.txt", 34))
+        assertEquals("", middleTruncateShared("", 34))
+        val longWithExt = "VeryLongDocumentFileNameForGlideDropTransferTesting2026.pdf"
+        val truncated = middleTruncateShared(longWithExt, 28)
+        assertTrue(truncated.endsWith(".pdf"), "Expected extension preserved in $truncated")
+        assertTrue(truncated.contains("\u2026"), "Expected ellipsis in $truncated")
+        assertTrue(truncated.length <= 28, "Expected length <= 28, got ${truncated.length}")
+    }
+
+    @Test
+    fun timeOfDayGreetingCoversAllHours() {
+        assertEquals("Good Morning", timeOfDayGreetingShared(5))
+        assertEquals("Good Morning", timeOfDayGreetingShared(11))
+        assertEquals("Good Afternoon", timeOfDayGreetingShared(12))
+        assertEquals("Good Afternoon", timeOfDayGreetingShared(16))
+        assertEquals("Good Evening", timeOfDayGreetingShared(17))
+        assertEquals("Good Evening", timeOfDayGreetingShared(21))
+        assertEquals("Ready to Share", timeOfDayGreetingShared(23))
+        assertEquals("Ready to Share", timeOfDayGreetingShared(2))
+    }
+
+    @Test
+    fun classifyFileCategoryMatchesAllSupportedTypes() {
+        assertEquals("Link", classifyFileCategoryShared("https://example.com", isUrl = true))
+        assertEquals("Image", classifyFileCategoryShared("photo.HEIC"))
+        assertEquals("Image", classifyFileCategoryShared("screen.png"))
+        assertEquals("Video", classifyFileCategoryShared("clip.MKV"))
+        assertEquals("Video", classifyFileCategoryShared("movie.mp4"))
+        assertEquals("Audio", classifyFileCategoryShared("track.flac"))
+        assertEquals("Doc", classifyFileCategoryShared("report.pdf"))
+        assertEquals("Doc", classifyFileCategoryShared("data.json"))
+        assertEquals("File", classifyFileCategoryShared("archive.zip"))
+        assertEquals("File", classifyFileCategoryShared("no_extension"))
+    }
+
+    @Test
+    fun formatBytesSpeedAndDurationMatchWireUiConventions() {
+        assertEquals("0 B", formatBytesShared(0L))
+        assertEquals("0 B", formatBytesShared(-50L))
+        assertEquals("512 B", formatBytesShared(512L))
+        assertEquals("1.5 KB", formatBytesShared(1536L))
+        assertEquals("2.0 MB", formatBytesShared(2L * 1024L * 1024L))
+        assertEquals("1.50 GB", formatBytesShared((1.5 * 1024.0 * 1024.0 * 1024.0).toLong()))
+
+        assertEquals("0 KB/s", formatSpeedShared(0L))
+        assertEquals("10.0 MB/s", formatSpeedShared(10L * 1024L * 1024L))
+
+        assertEquals("", formatDurationShared(0L))
+        assertEquals("45s", formatDurationShared(45L))
+        assertEquals("2m", formatDurationShared(120L))
+        assertEquals("2m 15s", formatDurationShared(135L))
+        assertEquals("1h 5m", formatDurationShared(3900L))
+    }
+
+    @Test
+    fun designTokensProvideDistinctDayAndDarkPalettes() {
+        assertNotEquals(DsLightColors.surfaceBase, DsDarkColors.surfaceBase)
+        assertNotEquals(DsLightColors.textPrimary, DsDarkColors.textPrimary)
+        assertEquals(0.97f, DsMotion.scalePress)
+    }
+}
