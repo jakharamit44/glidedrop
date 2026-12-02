@@ -1,0 +1,22 @@
+GlideDrop Proprietary Core License
+Copyright (c) 2026 Amit Jakhar. All rights reserved.
+
+This license governs the GlideDrop Core software ("GlideDrop Core"), including without limitation:
+- The source crates under `crates/glidedrop-core` and `crates/glidedrop-transport`
+- Compiled GlideDrop Core binary packages, libraries, archives, and manifests distributed under `packages/glidedrop-core/` or embedded inside official GlideDrop releases (`glidedrop-transport`, native shared libraries, and core frameworks)
+
+1. Permitted Use
+   You may execute unmodified compiled GlideDrop Core binaries solely as part of an official GlideDrop application installation or evaluation build on devices you own or control, for personal or internal non-commercial use.
+
+2. Restrictions
+   Unless you have obtained a separate prior written commercial license from the copyright holder (Amit Jakhar), you may NOT:
+   a) Copy, publish, redistribute, sublicense, sell, rent, lease, or host GlideDrop Core source code or compiled core binary packages independently of an unmodified official GlideDrop distribution;
+   b) Modify, adapt, fork, or create derivative works based on GlideDrop Core;
+   c) Reverse engineer, decompile, disassemble, extract wire protocol internals, or derive equivalent re-implementations from GlideDrop Core binaries to build competing file-transfer software or third-party protocol clones;
+   d) Remove, obscure, or alter copyright notices, checksum manifests, or license headers associated with GlideDrop Core.
+
+3. Open-Core Shell Exception
+   The thin UI applications and user-facing documentation licensed under the MIT License (as specified in `LICENSE`) may link against or invoke unmodified official GlideDrop Core binary artifacts in accordance with Section 1, provided no proprietary core internals are extracted or redistributed separately.
+
+4. Disclaimer of Warranty & Limitation of Liability
+   GLIDEDROP CORE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF GLIDEDROP CORE.
