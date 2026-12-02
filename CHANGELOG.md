@@ -1,0 +1,43 @@
+# Changelog
+
+All notable user-facing changes to GlideDrop are documented in this file.
+
+## [v1.0.3] - 2026-12-02
+
+Windows bundled runtime compatibility release for **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **Windows Java 21 Runtime Fix**: Upgraded the self-contained Windows x64 runtime bundled in `GlideDrop-Setup-v1.0.3.exe` and `GlideDrop-v1.0.3.exe` from Temurin 17 (class version 61.0) to **Temurin 21 LTS** (class version 65.0), resolving the startup/install `UnsupportedClassVersionError` on `com/kyant/backdrop` (compiled with Java 21 bytecode).
+* **Build-Time Bytecode Gate**: Added automated verification during Windows `.exe` packaging and desktop unit tests to assert that every bundled JVM class file is compatible with the embedded JRE (`<= 65.0`) before release.
+
+## [v1.0.2] - 2026-12-02
+
+Transport speed, Android-to-Mac 5 GHz connectivity, and website Liquid Glass upgrade release for **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **High-Speed 5 GHz Transfers (Zero Startup Stall)**: Eliminated the 2.7–4 s per-file Android storage-check stall on incoming transfers (`StatFs` fast path), restored 4 MiB TCP socket buffers across Android and macOS receivers, increased TLS streaming buffers, and prioritized hardware-accelerated TLS 1.3 AES-128-GCM (verified 500 MB in 5.39 s / up to 95.5 MB/s over 5 GHz Wi-Fi Direct).
+* **Android-to-Mac 5 GHz Connection Fix**: Fixed Android 5 GHz Wi-Fi Direct outgoing client socket binding when Android routes direct peer interfaces through local network tables without a `ConnectivityManager` `Network` object, restoring reliable bidirectional Android-to-Mac transfers while staying fail-closed off-subnet.
+* **WebGL Liquid Glass Website**: Upgraded the GlideDrop website with real WebGL shader glass refraction, chromatic aberration, Fresnel rim lighting, and interactive glass surfaces powered by `@ybouane/liquidglass`.
+
+## [v1.0.1] - 2026-12-02
+
+Visual, usability, and reliability polish release for **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **iOS 26/27 Liquid Glass UI**: Upgraded Android, Windows Desktop, and macOS apps to translucent Liquid Glass cards, floating navigation capsules, and luminous Day/Dark aurora backdrops powered by Kyant0 Backdrop, Compose Cupertino, and native macOS SwiftUI glass materials.
+* **Authentic SF Symbols & Controls**: Replaced custom icon vector paths with unified Cupertino SF Symbols across tabs and cards, switched toggles to native-styled Cupertino switches, and refreshed action squircles.
+* **Redesigned History Tab**: Floating glass search bar, glass filter pills, direction badges, and improved empty-state presentation in both Day and Dark themes.
+* **Accessibility, Contrast & Motion**: Tuned WCAG AA contrast on Day/Dark glass surfaces and destructive actions, removed duplicate switch accessibility nodes, and refined reduce-motion transitions.
+* **Security & Transport Stability**: Hardened transfer handling, proxy protections, concurrency guards, and cross-platform layout responsiveness.
+
+## [v1.0.0] - 2026-11-29
+
+First unified cross-platform `v1.0.0` release for **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **Cross-Platform Ecosystem**: Full bidirectional file, link, and text note sharing across Android 12+, macOS 13+ (Apple Silicon & Intel), and Windows 10/11 x64.
+* **High-Speed Core Engine**: Compiled native core transport on macOS alongside Kotlin Multiplatform shared UI and transfer support on Android and Windows.
+* **Multi-Device Discovery & Target Picker**: Simultaneous discovery across Android, macOS, and Windows devices with deterministic sorting and explicit destination selection when sending.
+* **Adaptive Desktop & Mobile UI**: Responsive widescreen two-pane layouts for macOS and Windows alongside streamlined mobile Send, Receive, History, and Settings screens.
+* **Windows Installers Included**: Added self-contained Windows Setup installer (`GlideDrop-Setup-v1.0.0.exe`) and standalone portable executable (`GlideDrop-v1.0.0.exe`) with bundled JRE 17 runtime.
+* **Direct Security & Reliability**: Ephemeral encryption, mutually pinned TLS connections, 6-digit verification codes, strict download safety checks, and automatic network restoration on macOS after direct transfers.

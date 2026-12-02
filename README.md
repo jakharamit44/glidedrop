@@ -1,0 +1,87 @@
+# GlideDrop — Fast, Direct File Sharing Across Android, macOS, and Windows
+
+GlideDrop transfers files, photos, videos, links, and notes directly between **Android**, **macOS**, and **Windows** without cloud uploads, USB cables, or file size limits.
+
+**Website:** [jakharamit44.github.io/glidedrop](https://jakharamit44.github.io/glidedrop/)
+
+[![Release: v1.0.3](https://img.shields.io/badge/Release-v1.0.3-5360F5.svg)](https://github.com/jakharamit44/glidedrop/releases/latest)
+[![Platform: Android 12+](https://img.shields.io/badge/Android-12%2B%20%28API%2031%2B%29-16A34A.svg)](https://github.com/jakharamit44/glidedrop/releases/latest)
+[![Platform: macOS 13+](https://img.shields.io/badge/macOS-13%2B%20%28Apple%20Silicon%20%26%20Intel%29-0284C7.svg)](https://github.com/jakharamit44/glidedrop/releases/latest)
+[![Platform: Windows x64](https://img.shields.io/badge/Windows-10%2F11%20x64-0078D4.svg)](https://github.com/jakharamit44/glidedrop/releases/latest)
+[![License: Open-Core Dual License](https://img.shields.io/badge/License-Open--Core%20Dual-334155.svg)](LICENSE)
+
+## Downloads (v1.0.3)
+
+Official release packages and SHA-256 verification checksums are published on [GitHub Releases](https://github.com/jakharamit44/glidedrop/releases/latest).
+
+| Platform | Package | Target Requirements | Notes |
+| :--- | :--- | :--- | :--- |
+| **Android** | [`GlideDrop-v1.0.3.apk`](https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.3.apk) | Android 12+ (API 31+) | Universal APK for Android phones and tablets |
+| **Windows (Installer)** | [`GlideDrop-Setup-v1.0.3.exe`](https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-Setup-v1.0.3.exe) | Windows 10/11 x64 | Self-contained installer (no separate Java install required) |
+| **Windows (Portable)** | [`GlideDrop-v1.0.3.exe`](https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.3.exe) | Windows 10/11 x64 | Standalone portable executable |
+| **macOS (PKG)** | [`GlideDrop-v1.0.3.pkg`](https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.3.pkg) | macOS 13+ (Universal `arm64` + `x86_64`) | Installs GlideDrop to `/Applications` |
+| **macOS (DMG)** | [`GlideDrop-v1.0.3.dmg`](https://github.com/jakharamit44/glidedrop/releases/latest/download/GlideDrop-v1.0.3.dmg) | macOS 13+ (Universal `arm64` + `x86_64`) | Drag-and-drop image |
+| **Checksums** | [`SHA256SUMS.txt`](https://github.com/jakharamit44/glidedrop/releases/latest/download/SHA256SUMS.txt) | All | SHA-256 checksums for package verification |
+
+## Highlights
+
+* **Cross-Platform Ecosystem**: Share directly between Android, macOS, and Windows with live device discovery and multi-device target selection.
+* **No Shared Router Required (Android ↔ Mac)**: Nearby discovery connects Android and macOS over a direct 5 GHz wireless link when no shared Wi-Fi network is available, with automatic fallback for small items.
+* **High-Speed Desktop & LAN Transfers**: Fast local transfers between macOS, Windows, and Android devices on the same Wi-Fi or wired network (~100 MB/s on 5 GHz links).
+* **No File Size Limit**: Stream single photos, multi-gigabyte 4K videos, APKs, archives, links, or text notes directly from device to device.
+* **End-to-End Encrypted & Verified**: Ephemeral session keys, encrypted connections, and interactive 6-digit verification codes prevent silent spoofing or unauthorized transfers.
+* **Responsive Desktop & Mobile UI**: Adaptive Send, Receive, History, and Settings views built for phones, laptops, and widescreen monitors.
+
+## Quick Start
+
+1. Install GlideDrop on at least two devices (**Android**, **macOS**, or **Windows**) from [GitHub Releases](https://github.com/jakharamit44/glidedrop/releases/latest).
+2. Always verify your downloaded file against [`SHA256SUMS.txt`](https://github.com/jakharamit44/glidedrop/releases/latest/download/SHA256SUMS.txt) before launching.
+   * **macOS note**: The current macOS build is self-signed. After verifying the checksum, open it via **System Settings > Privacy & Security > Open Anyway** if Gatekeeper prompts. Allow Bluetooth, Local Network, and Location Services (used by macOS solely to read Wi-Fi network names during direct transfers; your location is never stored or transmitted).
+   * **Android note**: Allow nearby device, Wi-Fi, and notification permissions when prompted so background transfers and Share Sheet integration work reliably.
+3. Open GlideDrop on both devices, select your files (or share from Android's Share Sheet / drag-and-drop on Desktop), pick the destination device, and confirm the 6-digit verification code on first connection.
+
+## Comparison
+
+| Method | Same Wi-Fi Needed? | USB Cable? | Typical Speed | File Size Cap |
+| :--- | :--- | :--- | :--- | :--- |
+| **GlideDrop** | Optional (Direct BLE/Wi-Fi or LAN) | No | ~100 MB/s (5 GHz) | None |
+| **USB / MTP** | No | Yes | 20–40 MB/s | None |
+| **Cloud Drives / Chat** | Internet on both | No | Upload speed bound | 2–15 GB |
+
+## FAQ
+
+**Where do received files get saved?**
+macOS saves files to `~/Downloads`. Android saves files to `Downloads/GlideDrop` and indexes photos/videos automatically. Windows saves files to your user `Downloads` directory.
+
+**Can I transfer folders directly?**
+Select all files inside a folder or compress the folder as a `.zip` archive first.
+
+**How do I keep internet access on Mac during direct Android ↔ Mac transfers?**
+Enable internet sharing during direct transfers in Android **Settings**; macOS automatically applies temporary routing during the transfer and restores your previous settings afterward.
+
+**Can I enable optional AI summaries on macOS?**
+Yes. On-device OCR / local summary generation is off by default and can be toggled inside GlideDrop Settings on macOS. Private keys, `.env*` files, and token-bearing documents are automatically blocked from cloud upload.
+
+## Security & Support
+
+* **Security Policy**: Read [SECURITY.md](SECURITY.md) before transferring sensitive data and to report vulnerabilities privately.
+* **Release Notes**: See [CHANGELOG.md](CHANGELOG.md).
+* **Contributing**: Read [CONTRIBUTING.md](CONTRIBUTING.md) for UI/documentation contributions and issue guidelines.
+
+## Architecture & Licensing (Open-Core)
+
+GlideDrop uses an **Open-Core Dual License** model:
+
+* **UI Shells & Documentation (MIT)**: The platform UI modules and user-facing documentation are open under the MIT License ([LICENSE](LICENSE)).
+* **GlideDrop Core (Proprietary)**: The high-speed transport engine, wire protocol, cryptography, and packaged core runtime binaries are proprietary software licensed under [`CORE_LICENSE`](CORE_LICENSE). All rights reserved.
+
+When building the macOS, Android, or Windows UI shells from this public repository, fetch and verify the prebuilt GlideDrop Core package first:
+
+```sh
+./scripts/fetch-core.sh   # or: make fetch-core
+GLIDEDROP_USE_PREBUILT_CORE=1 ./apps/macos/Scripts/build.sh
+```
+
+---
+
+*AirDrop and macOS are trademarks of Apple Inc. Android and Quick Share are trademarks of Google LLC. Windows is a trademark of Microsoft Corporation. GlideDrop is an independent project and is not affiliated with, endorsed by, or sponsored by Apple Inc., Google LLC, or Microsoft Corporation.*
