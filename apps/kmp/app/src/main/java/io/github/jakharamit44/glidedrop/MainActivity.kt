@@ -1,0 +1,603 @@
+package io.github.jakharamit44.glidedrop
+
+import android.Manifest
+import android.app.DownloadManager
+import android.bluetooth.BluetoothAdapter
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.ViewModelProvider
+import ds.tokens.LocalDsColors
+import io.github.jakharamit44.glidedrop.theme.GlideDropTheme
+import kotlinx.coroutines.flow.MutableStateFlow
+import java.util.Locale
+
+data class StagedFileItem(
+    val id: String,
+    val uri: Uri? = null,
+    val textOrUrl: String? = null,
+    val name: String,
+    val sizeBytes: Long,
+    val category: String
+)
+
+private fun StagedFileItem.toSharedStagedItem(): SharedStagedItem = SharedStagedItem(
+    id = id,
+    localPathOrUri = uri?.toString(),
+    textOrUrl = textOrUrl,
+    name = name,
+    sizeBytes = sizeBytes,
+    category = category
+)
+
+class MainActivity : ComponentActivity() {
+
+    private lateinit var node: GlideDropNode
+    private lateinit var viewModel: GlideDropViewModel
+    private val sharedUris = MutableStateFlow<List<Uri>>(emptyList())
+    private val sharedText = MutableStateFlow<String?>(null)
+
+    private fun hasConnectedDeviceForegroundPermission(): Boolean {
+        if (Build.VERSION.SDK_INT < 34) return true
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_ADVERTISE) == PackageManager.PERMISSION_GRANTED &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.NEARBY_WIFI_DEVICES) == PackageManager.PERMISSION_GRANTED
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        node = GlideDropService.getNode(applicationContext)
+        viewModel = ViewModelProvider(this)[GlideDropViewModel::class.java]
+        if (hasConnectedDeviceForegroundPermission()) {
+            runCatching {
+                startForegroundService(Intent(this, GlideDropService::class.java))
+            }
+        }
+        if (savedInstanceState == null) {
+            captureShareIntent(intent)
+        }
+
+        enableEdgeToEdge()
+        setContent {
+            val rawThemeMode by node.themeModeFlow.collectAsState()
+            val themeMode = when (rawThemeMode.lowercase(Locale.US)) {
+                "light", "day" -> "light"
+                "dark", "night" -> "dark"
+                else -> "system"
+            }
+            val systemDark = isSystemInDarkTheme()
+            val isDark = when (themeMode) {
+                "light" -> false
+                "dark" -> true
+                else -> systemDark
+            }
+
+            GlideDropTheme(darkTheme = isDark) {
+                val colors = LocalDsColors.current
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = colors.surfaceBase
+                ) {
+                    GlideDropScreen(
+                        node = node,
+                        viewModel = viewModel,
+                        isDark = isDark,
+                        themeMode = themeMode,
+                        pendingSharedUris = sharedUris.collectAsState().value,
+                        pendingSharedText = sharedText.collectAsState().value,
+                        onClearPendingShare = {
+                            sharedUris.value = emptyList()
+                            sharedText.value = null
+                        },
+                        onOpenUrl = { url ->
+                            val safeUri = UriSecurity.parseSafeWebUri(url)
+                            if (safeUri != null) {
+                                runCatching {
+                                    startActivity(Intent(Intent.ACTION_VIEW, safeUri))
+                                }
+                            } else {
+                                Toast.makeText(
+                                    this@MainActivity,
+                                    getString(R.string.invalid_url_toast),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        },
+                        onOpenDownloads = {
+                            runCatching {
+                                startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
+                            }
+                        }
+                    )
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::node.isInitialized) {
+            node.refreshSystemReadiness()
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        captureShareIntent(intent)
+    }
+
+    private fun captureShareIntent(intent: Intent?) {
+        if (intent == null) return
+        when (intent.action) {
+            Intent.ACTION_SEND -> {
+                val stream = if (Build.VERSION.SDK_INT >= 33) {
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM)
+                }
+                if (stream != null) {
+                    if (UriSecurity.isSafeShareUri(this, stream)) {
+                        sharedText.value = null
+                        sharedUris.value = listOf(stream)
+                    } else {
+                        Toast.makeText(applicationContext, "Blocked unsafe file share URI", Toast.LENGTH_LONG).show()
+                    }
+                    return
+                }
+                val text = intent.getStringExtra(Intent.EXTRA_TEXT)
+                if (!text.isNullOrBlank()) {
+                    sharedUris.value = emptyList()
+                    sharedText.value = text.trim()
+                }
+            }
+            Intent.ACTION_SEND_MULTIPLE -> {
+                val streams = if (Build.VERSION.SDK_INT >= 33) {
+                    intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM)
+                }
+                if (!streams.isNullOrEmpty()) {
+                    val safeStreams = streams.filter { UriSecurity.isSafeShareUri(this, it) }
+                    if (safeStreams.size < streams.size) {
+                        Toast.makeText(applicationContext, "Skipped unsafe share URI(s)", Toast.LENGTH_LONG).show()
+                    }
+                    if (safeStreams.isNotEmpty()) {
+                        sharedText.value = null
+                        sharedUris.value = safeStreams
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun GlideDropScreen(
+    node: GlideDropNode,
+    viewModel: GlideDropViewModel,
+    isDark: Boolean,
+    themeMode: String,
+    pendingSharedUris: List<Uri>,
+    pendingSharedText: String?,
+    onClearPendingShare: () -> Unit,
+    onOpenUrl: (String) -> Unit,
+    onOpenDownloads: () -> Unit
+) {
+    val context = LocalContext.current
+    val running by node.running.collectAsState()
+    val endpoints by node.localEndpoints.collectAsState()
+    val peers by node.peers.collectAsState()
+    val incomingAsk by node.incomingAsk.collectAsState()
+    val receivedItems by node.receivedItems.collectAsState()
+    val transferProgress by node.transferProgress.collectAsState()
+    val p2pStatus by node.p2pStatus.collectAsState()
+    val deviceName by node.deviceNameFlow.collectAsState()
+    val autoAccept by node.autoAcceptFlow.collectAsState()
+    val shareCellularInternet by node.shareCellularInternetFlow.collectAsState()
+    val proxyActualPort by node.proxyActualPortFlow.collectAsState()
+    val btEnabled by node.bluetoothEnabled.collectAsState()
+    val wifiEnabled by node.wifiEnabled.collectAsState()
+    val permsGranted by node.permissionsGranted.collectAsState()
+    val logs by node.logs.collectAsState()
+
+    val stagedItems by viewModel.stagedItems.collectAsState()
+    val showTextModal by viewModel.showTextModal.collectAsState()
+    val textSnippetDraft by viewModel.textSnippetDraft.collectAsState()
+    val showRenameDialog by viewModel.showRenameDialog.collectAsState()
+    val renameText by viewModel.renameText.collectAsState()
+    val storageState by viewModel.storageState.collectAsState()
+
+    var externalTabRequest by rememberSaveable { mutableStateOf<Int?>(null) }
+
+    LaunchedEffect(deviceName) {
+        viewModel.syncDeviceNameIfClosed(deviceName)
+    }
+
+    val appScope = rememberCoroutineScope()
+    val appContext = context.applicationContext
+
+    val appVersion = remember(context) {
+        runCatching {
+            val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                context.packageManager.getPackageInfo(
+                    context.packageName,
+                    PackageManager.PackageInfoFlags.of(0)
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                context.packageManager.getPackageInfo(context.packageName, 0)
+            }
+            info.versionName?.takeIf { it.isNotBlank() } ?: "3.0.9"
+        }.getOrDefault("3.0.9")
+    }
+
+    fun stageUris(uris: List<Uri>) {
+        if (uris.isEmpty()) return
+        externalTabRequest = 0
+        viewModel.stageUris(context, node, uris) { _, totalCount ->
+            Toast.makeText(appContext, "$totalCount file(s) staged — tap Send when ready", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun stageTextOrUrl(raw: String) {
+        if (raw.trim().isEmpty()) return
+        viewModel.stageTextOrUrl(raw)
+        externalTabRequest = 0
+    }
+
+    LaunchedEffect(pendingSharedUris, pendingSharedText) {
+        if (pendingSharedUris.isNotEmpty()) {
+            stageUris(pendingSharedUris)
+            onClearPendingShare()
+        } else if (!pendingSharedText.isNullOrBlank()) {
+            stageTextOrUrl(pendingSharedText)
+            onClearPendingShare()
+        }
+    }
+
+    val anyFilePicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris -> stageUris(uris) }
+
+    val imagePicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris -> stageUris(uris) }
+
+    val videoPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris -> stageUris(uris) }
+
+    val audioPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris -> stageUris(uris) }
+
+    val docPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris -> stageUris(uris) }
+
+    val requiredPermissions = remember {
+        buildList {
+            add(Manifest.permission.BLUETOOTH_ADVERTISE)
+            add(Manifest.permission.BLUETOOTH_CONNECT)
+            add(Manifest.permission.BLUETOOTH_SCAN)
+            if (Build.VERSION.SDK_INT >= 33) {
+                add(Manifest.permission.POST_NOTIFICATIONS)
+                add(Manifest.permission.NEARBY_WIFI_DEVICES)
+            } else {
+                add(Manifest.permission.ACCESS_FINE_LOCATION)
+                add(Manifest.permission.ACCESS_COARSE_LOCATION)
+                add(Manifest.permission.READ_EXTERNAL_STORAGE)
+            }
+            if (Build.VERSION.SDK_INT >= 37) {
+                add("android.permission.ACCESS_LOCAL_NETWORK")
+            }
+        }.toTypedArray()
+    }
+
+    val permLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) {
+        node.refreshSystemReadiness()
+        if (node.permissionsGranted.value) {
+            runCatching { context.startForegroundService(Intent(context, GlideDropService::class.java)) }
+            GlideDropService.dispatchNodeStart(node)
+        }
+    }
+
+    var didRequestPermissions by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!didRequestPermissions) {
+            didRequestPermissions = true
+            permLauncher.launch(requiredPermissions)
+        }
+    }
+
+    fun triggerSendStaged(selectedPeerId: String?) {
+        if (stagedItems.isEmpty() || transferProgress != null) return
+        val activePeer = when {
+            !selectedPeerId.isNullOrBlank() -> peers.firstOrNull { it.id == selectedPeerId }
+            peers.size == 1 -> peers.firstOrNull()
+            else -> null
+        }
+        if (activePeer == null) {
+            node.refreshP2p()
+            val msg = when {
+                !selectedPeerId.isNullOrBlank() && peers.isNotEmpty() ->
+                    "Selected destination device is no longer nearby — please choose a device"
+                peers.size > 1 ->
+                    "Multiple nearby devices found — please choose a destination device"
+                else ->
+                    "No nearby device discovered yet — wait or tap Rescan"
+            }
+            Toast.makeText(appContext, msg, Toast.LENGTH_LONG).show()
+            return
+        }
+        val snapshot = stagedItems.toList()
+        val uriItemIds = snapshot.filter { it.uri != null }.map { it.id }.toSet()
+        val textItemIds = snapshot.filter { it.textOrUrl != null }.map { it.id }.toSet()
+        val urisToSend = snapshot.mapNotNull { it.uri }
+        val textsToSend = snapshot.mapNotNull { it.textOrUrl }
+
+        if (urisToSend.isNotEmpty()) {
+            node.sendUrisAsync(activePeer, urisToSend) { ok ->
+                if (ok) {
+                    viewModel.removeStagedItemIds(uriItemIds)
+                    if (textsToSend.isNotEmpty()) {
+                        node.sendTextSnippetAsync(activePeer, textsToSend.joinToString("\n")) { textOk ->
+                            if (textOk) {
+                                viewModel.removeStagedItemIds(textItemIds)
+                                Toast.makeText(appContext, "Sent ${urisToSend.size} file(s) and text", Toast.LENGTH_SHORT).show()
+                            } else {
+                                Toast.makeText(appContext, "File(s) sent, but text/link delivery did not complete", Toast.LENGTH_LONG).show()
+                            }
+                        }
+                    } else {
+                        Toast.makeText(appContext, "Sent ${urisToSend.size} file(s)", Toast.LENGTH_SHORT).show()
+                    }
+                } else {
+                    Toast.makeText(appContext, "Transfer did not complete — files kept in selection", Toast.LENGTH_LONG).show()
+                }
+            }
+        } else if (textsToSend.isNotEmpty()) {
+            val combined = textsToSend.joinToString("\n")
+            node.sendTextSnippetAsync(activePeer, combined) { ok ->
+                if (ok) {
+                    viewModel.removeStagedItemIds(textItemIds)
+                    Toast.makeText(appContext, "Sent shared link / text", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(appContext, "Transfer did not complete — item kept in selection", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
+
+    val sharedIncomingAsk = incomingAsk?.let { ask ->
+        SharedIncomingAsk(
+            senderName = ask.senderName,
+            summary = ask.summary,
+            fileNames = ask.fileNames,
+            totalBytes = ask.totalBytes,
+            verificationCode = ask.verificationCode,
+            canRememberPeer = ask.rememberPeer != null,
+            onRespond = { accepted, rememberPeer ->
+                ask.rememberPeer?.set(rememberPeer)
+                ask.decision.complete(accepted)
+            }
+        )
+    }
+
+    val sharedStagedList = remember(stagedItems) {
+        stagedItems.map { it.toSharedStagedItem() }
+    }
+
+    val scanningNearbyToast = stringResource(R.string.scanning_nearby_toast)
+
+    GlideDropSharedScreen(
+        running = running,
+        isDark = isDark,
+        themeMode = themeMode,
+        deviceName = deviceName,
+        platformSubtitle = "GlideDrop for Android",
+        appVersion = appVersion,
+        saveLocationLabel = "Downloads/GlideDrop",
+        autoAccept = autoAccept,
+        shareCellularInternet = shareCellularInternet,
+        proxyActualPort = proxyActualPort,
+        p2pStatus = p2pStatus,
+        endpoints = endpoints,
+        peers = peers,
+        stagedItems = sharedStagedList,
+        receivedItems = receivedItems,
+        transferProgress = transferProgress,
+        incomingAsk = sharedIncomingAsk,
+        storageState = storageState,
+        logs = logs,
+        btEnabled = btEnabled,
+        wifiEnabled = wifiEnabled,
+        permsGranted = permsGranted,
+        showTextModal = showTextModal,
+        textSnippetDraft = textSnippetDraft,
+        showRenameDialog = showRenameDialog,
+        renameText = renameText,
+        externalTabRequest = externalTabRequest,
+        onConsumeExternalTabRequest = { externalTabRequest = null },
+        onToggleTheme = {
+            node.themeMode = if (isDark) "light" else "dark"
+        },
+        onSelectThemeMode = { node.themeMode = it },
+        onToggleRunning = { enabled ->
+            if (enabled) {
+                node.refreshSystemReadiness()
+                if (node.permissionsGranted.value) {
+                    runCatching { context.startForegroundService(Intent(context, GlideDropService::class.java)) }
+                    GlideDropService.dispatchNodeStart(node)
+                } else {
+                    permLauncher.launch(requiredPermissions)
+                }
+            } else {
+                GlideDropService.dispatchNodeStop(node)
+                context.stopService(Intent(context, GlideDropService::class.java))
+            }
+        },
+        onSelectAutoAccept = { node.autoAccept = it },
+        onToggleShareCellularInternet = { node.shareCellularInternet = it },
+        onOpenRenameDialog = { viewModel.openRenameDialog(deviceName) },
+        onDismissRenameDialog = { viewModel.dismissRenameDialog() },
+        onUpdateRenameText = { viewModel.updateRenameText(it) },
+        onConfirmRenameDevice = { node.deviceName = it },
+        onOpenTextModal = { viewModel.openTextModal() },
+        onDismissTextModal = { viewModel.dismissTextModal() },
+        onUpdateTextSnippetDraft = { viewModel.updateTextSnippetDraft(it) },
+        onPasteClipboardToDraft = {
+            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+            val clip = cm?.primaryClip
+            val pasted = if (clip != null && clip.itemCount > 0) {
+                clip.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
+            } else {
+                ""
+            }
+            if (pasted.isNotBlank()) viewModel.updateTextSnippetDraft(pasted)
+        },
+        onStageTextOrUrl = { stageTextOrUrl(it) },
+        onPickImages = { imagePicker.launch(arrayOf("image/*")) },
+        onPickVideos = { videoPicker.launch(arrayOf("video/*")) },
+        onPickDocs = {
+            docPicker.launch(
+                arrayOf(
+                    "application/pdf",
+                    "text/*",
+                    "application/msword",
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    "application/vnd.ms-excel",
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "application/vnd.ms-powerpoint",
+                    "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                )
+            )
+        },
+        onPickAudio = { audioPicker.launch(arrayOf("audio/*")) },
+        onPickAnyFiles = { anyFilePicker.launch(arrayOf("*/*")) },
+        onRemoveStagedItem = { shared ->
+            stagedItems.firstOrNull { it.id == shared.id }?.let { viewModel.removeStagedItem(it) }
+        },
+        onClearStagedItems = { viewModel.clearStagedItems() },
+        onSendStaged = { selectedPeerId -> triggerSendStaged(selectedPeerId) },
+        onCancelActiveTransfer = { node.cancelActiveTransfer() },
+        onRescan = { node.refreshP2p() },
+        onRescanFromTopBar = {
+            node.refreshP2p()
+            Toast.makeText(context, scanningNearbyToast, Toast.LENGTH_SHORT).show()
+        },
+        onRescanFromSettings = {
+            node.refreshP2p()
+            Toast.makeText(context, "Refreshed BLE + 5GHz P2P radio", Toast.LENGTH_SHORT).show()
+        },
+        onEnableBluetooth = {
+            if (ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.BLUETOOTH_CONNECT
+                ) == PackageManager.PERMISSION_GRANTED
+            ) {
+                try {
+                    context.startActivity(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE))
+                } catch (_: SecurityException) {
+                    permLauncher.launch(requiredPermissions)
+                } catch (_: Throwable) {
+                }
+            } else {
+                permLauncher.launch(requiredPermissions)
+            }
+        },
+        onEnableWifi = {
+            runCatching { context.startActivity(Intent(Settings.Panel.ACTION_WIFI)) }
+        },
+        onGrantPerms = { permLauncher.launch(requiredPermissions) },
+        onCanOpenOrShareHistoryItem = { item -> canOpenOrShareHistoryItem(item) },
+        onOpenRecentSent = { sent ->
+            if (sent.isUrl) {
+                onOpenUrl(sent.pathOrUrl)
+            } else if (canOpenOrShareHistoryItem(sent)) {
+                openFileWithProviderAsync(appScope, context, sent.pathOrUrl) {
+                    Toast.makeText(context, "Source file no longer accessible", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                cm?.setPrimaryClip(ClipData.newPlainText("GlideDrop", sent.title))
+                Toast.makeText(context, "Copied filename: ${sent.title}", Toast.LENGTH_SHORT).show()
+            }
+        },
+        onOpenRecentReceived = { item ->
+            if (item.isUrl && canOpenOrShareHistoryItem(item)) {
+                onOpenUrl(item.pathOrUrl)
+            } else if (canOpenOrShareHistoryItem(item)) {
+                openFileWithProviderAsync(appScope, context, item.pathOrUrl, onOpenDownloads)
+            } else {
+                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                cm?.setPrimaryClip(ClipData.newPlainText("GlideDrop", item.title))
+                Toast.makeText(context, "Copied: ${item.title}", Toast.LENGTH_SHORT).show()
+            }
+        },
+        onOpenHistoryItem = { item ->
+            if (item.isUrl) {
+                onOpenUrl(item.pathOrUrl)
+            } else {
+                openFileWithProviderAsync(appScope, context, item.pathOrUrl) {
+                    if (item.isOutgoing) {
+                        Toast.makeText(context, "Source file no longer accessible", Toast.LENGTH_SHORT).show()
+                    } else {
+                        onOpenDownloads()
+                    }
+                }
+            }
+        },
+        onShareHistoryItem = { item -> shareFileOrUrlAsync(appScope, context, item) },
+        onCopyText = { txt ->
+            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+            cm?.setPrimaryClip(ClipData.newPlainText("GlideDrop", txt))
+            Toast.makeText(context, "Copied to clipboard", Toast.LENGTH_SHORT).show()
+        },
+        onClearHistory = { f ->
+            node.clearReceivedItems(f)
+            Toast.makeText(context, "History cleared. Your files were not deleted.", Toast.LENGTH_SHORT).show()
+        },
+        onOpenDownloads = onOpenDownloads,
+        onResetTrustedDevices = {
+            node.forgetTrustedPeers()
+            Toast.makeText(context, "Trusted devices reset", Toast.LENGTH_SHORT).show()
+        },
+        onClearLogs = { node.clearLogs() },
+        onRefreshStorage = { viewModel.refreshStorage() }
+    )
+}
