@@ -1,0 +1,113 @@
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .nav-link:hover,
+  .header-gh-link:hover,
+  .circle-icon-btn:hover,
+  .copy-btn:hover {
+    background: var(--glass-lens);
+    color: var(--text-primary);
+  }
+
+  .cat-tile:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+
+  .stage-panels {
+    display: block;
+  }
+
+  .stage-panel {
+    display: none;
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+  }
+
+  .stage-panel.is-active {
+    display: block;
+  }
+
+  .stage-two-col,
+  .split-layout,
+  .two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding-top: 78px;
+  }
+
+  .hero-top {
+    text-align: center;
+    align-items: center;
+  }
+
+  .hero-action-row {
+    justify-content: center;
+  }
+
+  .stage-shell {
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .hero-lg-root {
+    padding: 4px 6px 14px;
+    border-radius: 28px;
+  }
+
+  .downloads-lg-root {
+    padding: 8px;
+    border-radius: 26px;
+  }
+
+  .download-hub {
+    padding: 16px;
+  }
+
+  .cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .verify-cmd {
+    display: block;
+    margin: 8px 0 0;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .transfer-meta,
+  .stage-subtitle {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
