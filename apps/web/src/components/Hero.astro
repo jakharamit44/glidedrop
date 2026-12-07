@@ -1,0 +1,330 @@
+---
+import { APP_VERSION, DOWNLOADS } from '../data/release';
+
+interface Props {
+  version?: string;
+}
+
+const { version = APP_VERSION } = Astro.props;
+---
+<section class="hero">
+  <div class="container">
+    <div id="hero-lg-root" class="lg-root hero-lg-root">
+      <canvas id="hero-lg-bg" class="lg-backdrop-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-top">
+        <a class="hero-pill glass-chrome" href="#folders">
+          <span class="hero-pill-dot" aria-hidden="true"></span>
+          <span>New in v{version} · Full Folder &amp; Subfolder Transfers (1:1)</span>
+        </a>
+        <h1>Direct file &amp; folder sharing across Android, Mac, and Windows.</h1>
+        <p class="hero-copy">
+          Transfer full folders with nested subfolders, photos, 4K video, links, and multi-gigabyte archives straight between your devices at up to 95.5 MB/s — keeping exact folder hierarchy with zero cloud servers or size caps.
+        </p>
+        <div class="hero-action-row">
+          <a id="hero-primary-btn" class="btn-primary" href="#downloads">Download GlideDrop</a>
+          <a id="hero-sha-link" class="quiet-link tnum" href={DOWNLOADS.checksumsUrl}>v{version} checksums</a>
+        </div>
+      </div>
+
+      <div class="stage-shell glass-card lg-el" id="hero-stage-shell"
+        data-config='{"cornerRadius":30,"zRadius":28,"blurAmount":0.30,"refraction":0.56,"chromAberration":0.045,"fresnel":0.88,"edgeHighlight":0.16,"specular":0.20,"shadowOpacity":0.22,"tintStrength":0.04,"brightness":0.10}'>
+        <div class="stage-topbar" aria-label="Interactive GlideDrop interface preview">
+          <div class="stage-identity">
+            <div class="stage-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                <circle cx="12" cy="19" r="1.4" fill="#FFFFFF" stroke="none" />
+              </svg>
+            </div>
+            <div style="min-width:0">
+              <span class="stage-title">GlideDrop</span>
+              <span class="stage-subtitle" id="stage-subtitle">5 GHz P2P · Ready to share</span>
+            </div>
+          </div>
+          <span class="stage-status">Discoverable</span>
+        </div>
+
+        <div class="stage-panels">
+          <!-- Send Panel -->
+          <div class="stage-panel is-active" id="stage-panel-send" role="tabpanel" aria-labelledby="tab-btn-send" aria-hidden="false">
+            <div class="stage-two-col">
+              <div class="stage-box">
+                <h3>Send something</h3>
+                <div class="cat-grid">
+                  <button class="cat-tile" type="button" data-cat="Photos (12 files · 48 MB)">
+                    <span class="squircle-icon sq-blue">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+                    </span>
+                    <span>Images</span>
+                  </button>
+                  <button class="cat-tile" type="button" data-cat="4K Video clip (1.42 GB)">
+                    <span class="squircle-icon sq-pink">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+                    </span>
+                    <span>Videos</span>
+                  </button>
+                  <button class="cat-tile" type="button" data-cat="Project brief.pdf (6.4 MB)">
+                    <span class="squircle-icon sq-green">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </span>
+                    <span>Documents</span>
+                  </button>
+                  <button class="cat-tile" type="button" data-cat="Lossless track.flac (42 MB)">
+                    <span class="squircle-icon sq-amber">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    </span>
+                    <span>Music</span>
+                  </button>
+                  <button class="cat-tile" type="button" data-cat="Shared clipboard link">
+                    <span class="squircle-icon sq-indigo">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    </span>
+                    <span>Link / Note</span>
+                  </button>
+                  <button class="cat-tile" type="button" data-cat="Archive backup.zip (3.20 GB)">
+                    <span class="squircle-icon sq-teal">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    </span>
+                    <span>Files</span>
+                  </button>
+                </div>
+                <button
+                  class="cat-tile is-picked"
+                  type="button"
+                  data-cat="Project_Assets/ (84,575 files · nested subfolders)"
+                  style="width:100%;margin-top:8px;flex-direction:row;justify-content:flex-start;padding:10px 12px;gap:10px;border:1px solid rgba(10,132,255,0.45);background:rgba(10,132,255,0.12);"
+                >
+                  <span class="squircle-icon sq-blue" style="width:32px;height:32px;flex:0 0 auto;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                  </span>
+                  <span style="display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1;text-align:left;">
+                    <strong style="font-size:12.5px;line-height:1.2;">Folders &amp; Subfolders</strong>
+                    <small style="font-size:11px;opacity:0.78;line-height:1.2;">Recreates exact 1:1 folder tree</small>
+                  </span>
+                  <span style="font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:999px;background:rgba(10,132,255,0.22);color:#60a5fa;flex:0 0 auto;">1:1 Tree</span>
+                </button>
+              </div>
+
+              <div class="stage-box">
+                <div class="storage-row">
+                  <div class="donut" aria-hidden="true"><span class="donut-hole tnum">52%</span></div>
+                  <div>
+                    <h3>Macintosh HD</h3>
+                    <span class="text-sm tnum">445.50 GB free of 926.35 GB</span>
+                  </div>
+                </div>
+                <p class="text-sm" id="stage-selection-note">Selected queue: Project_Assets/ (84,575 files · nested subfolders)</p>
+                <div class="transfer-list">
+                  <div class="transfer-row">
+                    <div class="transfer-row-main">
+                      <span class="squircle-icon sq-sm sq-blue" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                      </span>
+                      <div style="min-width:0">
+                        <span class="transfer-name">4K_Reel_Master.mov</span>
+                        <span class="transfer-meta tnum">3.56 GB · Galaxy S23 · 98.4 MB/s</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="transfer-row">
+                    <div class="transfer-row-main">
+                      <span class="squircle-icon sq-sm sq-green" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                      </span>
+                      <div style="min-width:0">
+                        <span class="transfer-name">GlideDrop-v{version}.apk</span>
+                        <span class="transfer-meta tnum">41.4 MB · Received on Workstation</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Receive Panel -->
+          <div class="stage-panel" id="stage-panel-receive" role="tabpanel" aria-labelledby="tab-btn-receive" aria-hidden="true" inert>
+            <div class="stage-two-col">
+              <div class="stage-box">
+                <h3>Nearby devices</h3>
+                <p class="text-sm">Open Receive on nearby phones or laptops to pair directly over BLE and 5 GHz links.</p>
+                <div class="radar-wrap">
+                  <div class="radar-rings">
+                    <div class="radar-ring r1"></div>
+                    <div class="radar-ring r2"></div>
+                    <div class="radar-ring r3"></div>
+                    <div class="radar-pulse"></div>
+                    <div class="radar-pulse radar-pulse-delay"></div>
+                    <div class="radar-center">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                        <circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stage-box stack-md">
+                <div>
+                  <h3>Incoming file approval</h3>
+                  <p class="text-sm" id="approval-copy">Ask before saving incoming files to Downloads/GlideDrop.</p>
+                </div>
+                <div class="seg-control" style="--cols:2;--idx:0" id="approval-seg" role="tablist" aria-label="Approval mode">
+                  <span class="seg-lens" aria-hidden="true"></span>
+                  <button class="seg-btn" type="button" role="tab" aria-selected="true" data-approval="ask">Ask First</button>
+                  <button class="seg-btn" type="button" role="tab" aria-selected="false" data-approval="auto">Auto-Accept</button>
+                </div>
+                <div class="transfer-list">
+                  <div class="transfer-row">
+                    <div class="transfer-row-main">
+                      <span class="squircle-icon sq-sm sq-blue" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+                      </span>
+                      <div style="min-width:0">
+                        <span class="transfer-name">Pixel 9 Pro</span>
+                        <span class="transfer-meta">5 GHz P2P · Verified peer</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="transfer-row">
+                    <div class="transfer-row-main">
+                      <span class="squircle-icon sq-sm sq-teal" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+                      </span>
+                      <div style="min-width:0">
+                        <span class="transfer-name">Studio Windows x64</span>
+                        <span class="transfer-meta">Local LAN · Pinned TLS</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- History Panel -->
+          <div class="stage-panel" id="stage-panel-history" role="tabpanel" aria-labelledby="tab-btn-history" aria-hidden="true" inert>
+            <div class="history-toolbar">
+              <label class="search-capsule">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="history-search" type="search" placeholder="Search files or devices" aria-label="Search preview history" />
+              </label>
+              <div class="filter-row" role="group" aria-label="History filter">
+                <button class="filter-pill" type="button" aria-pressed="true" data-hfilter="all">All (3)</button>
+                <button class="filter-pill" type="button" aria-pressed="false" data-hfilter="received">Received (1)</button>
+                <button class="filter-pill" type="button" aria-pressed="false" data-hfilter="sent">Sent (2)</button>
+              </div>
+            </div>
+            <div class="transfer-list" id="history-list">
+              <div class="transfer-row" data-dir="sent" data-search="documentary cut v4 mp4 macbook pro video 2.80 gb">
+                <div class="transfer-row-main">
+                  <span class="squircle-icon sq-sm sq-blue" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                  </span>
+                  <div style="min-width:0">
+                    <span class="transfer-name">Documentary_Cut_v4.mp4</span>
+                    <span class="transfer-meta tnum">2.80 GB · Sent to MacBook Pro · 98.7 MB/s</span>
+                  </div>
+                </div>
+                <span class="text-sm tnum">28 s</span>
+              </div>
+              <div class="transfer-row" data-dir="received" data-search="release assets pack zip archive 64.2 mb windows x64">
+                <div class="transfer-row-main">
+                  <span class="squircle-icon sq-sm sq-green" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                  </span>
+                  <div style="min-width:0">
+                    <span class="transfer-name">Release_Assets_Pack.zip</span>
+                    <span class="transfer-meta tnum">64.2 MB · Received from Windows x64</span>
+                  </div>
+                </div>
+                <span class="text-sm tnum">0.7 s</span>
+              </div>
+              <div class="transfer-row" data-dir="sent" data-search="field notes archive pdf document 18.4 mb ipad">
+                <div class="transfer-row-main">
+                  <span class="squircle-icon sq-sm sq-blue" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                  </span>
+                  <div style="min-width:0">
+                    <span class="transfer-name">Field_Notes_Archive.pdf</span>
+                    <span class="transfer-meta tnum">18.4 MB · Sent to iPad</span>
+                  </div>
+                </div>
+                <span class="text-sm tnum">0.2 s</span>
+              </div>
+            </div>
+            <p class="text-sm" id="history-empty" hidden style="padding:18px 4px">No matching preview items.</p>
+          </div>
+
+          <!-- Settings Panel -->
+          <div class="stage-panel" id="stage-panel-settings" role="tabpanel" aria-labelledby="tab-btn-settings" aria-hidden="true" inert>
+            <div class="stage-box">
+              <div class="setting-row">
+                <div>
+                  <h3>Appearance</h3>
+                  <span class="text-sm">Switch live between Day aurora glass and Dark mode across this page.</span>
+                </div>
+                <div class="seg-control" style="--cols:3;--idx:2" id="settings-theme-seg" role="tablist" aria-label="Appearance mode">
+                  <span class="seg-lens" aria-hidden="true"></span>
+                  <button class="seg-btn" type="button" role="tab" aria-selected="false" data-thememode="light">Light</button>
+                  <button class="seg-btn" type="button" role="tab" aria-selected="false" data-thememode="dark">Dark</button>
+                  <button class="seg-btn" type="button" role="tab" aria-selected="true" data-thememode="system">System</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h3>Mac Internet Sharing Proxy</h3>
+                  <span class="text-sm">Keep macOS online through Android cellular or Wi-Fi during direct 5 GHz transfers.</span>
+                </div>
+                <button class="cupertino-switch" type="button" role="switch" aria-checked="true" aria-label="Toggle Mac Internet Sharing Proxy">
+                  <span class="cupertino-thumb"></span>
+                </button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <h3>Background P2P Service</h3>
+                  <span class="text-sm">Keep nearby discovery active while the app stays minimized.</span>
+                </div>
+                <button class="cupertino-switch" type="button" role="switch" aria-checked="true" aria-label="Toggle Background P2P Service">
+                  <span class="cupertino-thumb"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-dock glass-chrome lg-el" id="stage-dock" role="tablist" aria-label="App screen switcher"
+        data-config='{"cornerRadius":999,"zRadius":24,"blurAmount":0.22,"refraction":0.72,"chromAberration":0.065,"fresnel":0.96,"edgeHighlight":0.20,"specular":0.26,"shadowOpacity":0.24,"tintStrength":0.05,"brightness":0.12}'>
+        <span class="dock-lens" aria-hidden="true"></span>
+        <button class="bottom-tab-btn" id="tab-btn-send" type="button" role="tab" aria-selected="true" aria-controls="stage-panel-send" data-stage-tab="send" data-idx="0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <span>Send</span>
+        </button>
+        <button class="bottom-tab-btn" id="tab-btn-receive" type="button" role="tab" aria-selected="false" aria-controls="stage-panel-receive" data-stage-tab="receive" data-idx="1">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span>Receive</span>
+        </button>
+        <button class="bottom-tab-btn" id="tab-btn-history" type="button" role="tab" aria-selected="false" aria-controls="stage-panel-history" data-stage-tab="history" data-idx="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+          <span>History</span>
+        </button>
+        <button class="bottom-tab-btn" id="tab-btn-settings" type="button" role="tab" aria-selected="false" aria-controls="stage-panel-settings" data-stage-tab="settings" data-idx="3">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </div>
+
+      <div class="lg-floating-pill glass-chrome lg-el" id="hero-lg-lens"
+        data-config='{"floating":true,"cornerRadius":999,"zRadius":22,"blurAmount":0.14,"refraction":0.78,"chromAberration":0.08,"fresnel":1.0,"edgeHighlight":0.18,"specular":0.28,"shadowOpacity":0.24,"tintStrength":0.04,"brightness":0.12}'
+        aria-label="Draggable LiquidGlass status pill">
+        <span class="lg-pill-dot" aria-hidden="true"></span>
+        <span class="tnum">95.5 MB/s · 5 GHz Direct · Drag glass lens</span>
+      </div>
+    </div>
+  </div>
+</section>
