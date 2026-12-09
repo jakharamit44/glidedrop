@@ -1,0 +1,85 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/header.css';
+import '../styles/hero.css';
+import '../styles/sections.css';
+import '../styles/responsive.css';
+import { APP_VERSION, buildJsonLd } from '../data/release';
+
+interface Props {
+  title?: string;
+  description?: string;
+  version?: string;
+}
+
+const {
+  title = 'GlideDrop: Direct File Sharing for Android, macOS, and Windows',
+  description = 'GlideDrop transfers files, photos, videos, links, and notes directly between Android, macOS, and Windows without cloud servers, cables, or file size limits.',
+  version = APP_VERSION,
+} = Astro.props;
+
+const ldJson = buildJsonLd(version);
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta id="meta-theme-color" name="theme-color" content="#DCE8FA" />
+  <link rel="canonical" href="https://jakharamit44.github.io/glidedrop/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GlideDrop" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description"
+    content="Fast peer-to-peer file sharing between Android, macOS, and Windows at ~800 Mbps without cloud uploads, USB cables, or size limits." />
+  <meta property="og:url" content="https://jakharamit44.github.io/glidedrop/" />
+  <meta property="og:image" content="https://jakharamit44.github.io/glidedrop/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="GlideDrop directional wing emblem and key specifications" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description"
+    content="Send files directly between Android, macOS, and Windows without cloud accounts, USB cables, or file size limits." />
+  <meta name="twitter:image" content="https://jakharamit44.github.io/glidedrop/og-image.png" />
+  <meta name="twitter:image:alt" content="GlideDrop directional wing emblem and key specifications" />
+  <meta name="google-site-verification" content="ZfjkoJVb3_nkpyA_nXwogwJssYa-WpRgMVHEFQSscKs" />
+
+  <script is:inline>
+    (function () {
+      try {
+        var params = window.location && window.location.search ? new URLSearchParams(window.location.search) : null;
+        var qTheme = params ? params.get('theme') : null;
+        var mode = (qTheme === 'light' || qTheme === 'dark') ? qTheme : (localStorage.getItem('glidedrop_theme_mode') || 'system');
+        var dark = mode === 'dark' || (mode !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme-mode', mode);
+        var metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) metaTheme.setAttribute('content', dark ? '#05070D' : '#DCE8FA');
+      } catch (e) { }
+    })();
+  </script>
+
+  <script id="ld-json-schema" type="application/ld+json" set:html={JSON.stringify(ldJson)} />
+</head>
+
+<body>
+  <div class="aurora-wallpaper" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <slot />
+</body>
+
+</html>

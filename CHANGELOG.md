@@ -1,0 +1,119 @@
+# Changelog
+
+All notable user-facing changes to GlideDrop are documented in this file.
+
+## [v1.1.1] - 2026-12-09
+
+Ultra-compact cross-platform packages, faster startup, zero-fork macOS runtime, and faster core throughput across **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **Dramatically Smaller App Downloads**: Shrank the signed Android APK by **93%** (`43.2 MiB -> 2.91 MiB`), Windows Portable & Setup installers by **69%** (`97.3 MiB -> 29.68 MiB` via minimal `jlink` runtime, ProGuard shrinking, and Zstd compression), macOS installers by **57–59%** (`3.57 MiB` ULMO `.dmg` / `2.83 MiB` PBZX `.pkg`), and `glidedrop-core` by **15%** (`4.00 MiB`).
+* **Faster Startup & Lower Overhead**: Replaced heavy third-party icon packs with 51 lightweight lazy-cached `ImageVector` icons, deferred non-critical Android background warmups until after first frame, added Windows AppCDS warm-launch tuning, and eliminated hot macOS subprocess forks using in-process zlib compression, native `NSSound`, and `sysctl` lookups.
+* **Hybrid Core Speedup**: Combined size optimization with `opt-level = 3` + fat LTO on hot compression, TLS, and SHA-256 assembly paths, boosting loopback transfer throughput to **804 MB/s**.
+
+## [v1.1.0] - 2026-12-08
+
+High-speed **Same Wi-Fi (LAN)**, **USB Cable** wired transfers, live protocol availability probing, and an interactive **3D Choose Protocol UI** across **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **USB Cable Wired Transfers**: Automatic USB detection across macOS, Windows, and Android (USB NCM/RNDIS Ethernet + loopback-authenticated ADB forward/reverse tunnel) with end-to-end TLS 1.3 certificate pinning, 6-digit verification codes for untrusted peers, and clean mid-transfer unplug handling with fallback prompts.
+* **Same Wi-Fi (LAN) Discovery & Direct Streaming**: Added zero-config mDNS (`_glidedrop._tcp.`) alongside UDP broadcast/unicast fallback, direct LAN streaming without forcing Wi-Fi Direct handoffs, `8 MiB -> 4 MiB -> 2 MiB` socket buffer tuning with `TCP_NODELAY`, and strict same-subnet validation.
+* **Live Protocol Availability Prober**: Concurrent sub-250ms per-device probing across USB Cable, Same Wi-Fi, 5 GHz Wi-Fi Direct, and Bluetooth LE, auto-recommending the fastest reachable route with one-line reasons for unavailable options.
+* **Interactive 3D Choose Protocol UI**: Restrained, 60fps protocol picker across Android, Desktop, and macOS with animated 3D transfer-path preview, subtle perspective card tilt, clearly separated available vs. disabled unavailable options, and reduced-motion support.
+* **Faster LAN, USB & 5 GHz P2P Throughput**: Added pipelined sender/receiver I/O, zero-copy chunk framing, 16/8 MiB socket buffer tuning, async write-behind disk writes with 1 MiB buffers and low-latency Wi-Fi locking on Android, and coalesced 1 MiB streaming blocks on Desktop.
+* **Android-to-Mac USB Transfer Reliability**: Fixed USB peer self-deletion during live protocol probing, eliminated the initial USB reverse-tunnel authentication race, enabled auto-accept for active ADB-probed USB connections, and kept active transfer progress intact during periodic peer discovery probes.
+
+## [v1.0.9] - 2026-12-07
+
+Full recursive folder and subfolder transfers (1:1 hierarchy preservation) across **Android**, **macOS**, **Windows**, and **iOS**.
+
+### Highlights
+* **1:1 Recursive Folder & Subfolder Transfers**: Select or drag-and-drop entire folders with deeply nested subfolders and empty directories on Android, macOS, and Windows and recreate the exact folder hierarchy on the receiving device with zero zipping or manual extraction.
+* **Built for Massive Folders (Up to 1,000,000 Files / 64 Subfolder Levels)**: Coalesced 1 MiB streaming blocks keep throughput fast even across tens of thousands of small files, paired with single upfront storage checks, bounded low-RAM write buffers, live file-count progress (`Receiving X / Y files`), and summarized queue/history cards.
+* **Direct `Downloads/GlideDrop` Access on Android**: Every received file and folder lands directly in `Downloads/GlideDrop` (visible immediately in Samsung My Files, Google Files, and any file manager): folders up to 5,000 files extract as 1:1 directories, while massive folders over 5,000 files stream at full speed into a zero-compression `Downloads/GlideDrop/<folder>.zip` preserving all nested and empty subfolders.
+* **Instant Cancel & Cleanup**: Cancelling a large folder transfer aborts sockets immediately and cleans up partial folders cleanly in the background without blocking the UI.
+* **Featured Send Folder Picker**: Highlighted `Send Folder & Subfolders` action across Android, macOS, and Windows.
+* **Compact 3D Transfer Progress UI & Tab Badge Fix**: Redesigned the file-sharing progress card into a compact 3-row transfer bridge with reduced-motion-safe 3D card tilt and animated packet motion across Android, Desktop, and macOS; fixed active-tab notification counts turning into solid dots under the Liquid Glass lens; upgraded dark-mode primary action contrast and keyboard/screen-reader accessibility.
+* **Security, Speed & Stability Hardening**: Gated LAN hotspot/group control endpoints behind trusted-peer verification or user confirmation + rate limiting, enforced explicit consent for untrusted BLE/auto-accept requests and declared file sizes, hardened macOS Privacy Guard UTF-16 detection and private lock permissions, reduced hot-path memory copies/allocations (`TCP_NODELAY`, hoisted stream buffers, cached UDP discovery sockets), and removed dead code.
+* **Live Speed Display in Mbps / Gbps**: Switched transfer speed readouts across Android, Desktop, macOS, and the website to standard networking bits-per-second units (auto-scaling `bps`, `Kbps`, `Mbps`, and `Gbps`).
+* **Reliable Mac Internet Sharing Proxy During 5 GHz Transfers**: Prioritized Android's independent cellular modem over Wi-Fi-Direct-contended Wi-Fi for Mac internet sharing, added bidirectional cellular/Wi-Fi fallback, and introduced fast 3-second failover with 30-second demotion of stalled upstreams.
+
+## [v1.0.8] - 2026-12-03
+
+Customizable Liquid Glass UI, selectable background styles, smoother tab switching, and refreshed website release for **Android**, **macOS**, **iOS**, and **Windows**.
+
+### Highlights
+* **Adjustable Liquid Glass Intensity (`0%–100%`)**: Added a dedicated Liquid Glass slider and **Off / Balanced / Max** presets in Settings across Android, Windows Desktop, iOS, and macOS (powered by Kyant0 Backdrop `2.0.1` + Shapes `1.2.1` refraction on KMP and native SwiftUI `.glassEffect` / material scaling on macOS).
+* **Selectable Background Styles (`Waves`, `Classic`, `Clean`)**: Added persistent background theme switching in Settings across all four platforms, bringing curved color waves alongside the original Classic soft aurora orbs and a Clean studio option.
+* **Smoother Tab Switching & Refreshed Website**: Replaced tab content teardown with zero-teardown keep-alive tab state and spring-damped capsule controls for responsive transitions, alongside the updated GlideDrop website in `docs/index.html`.
+
+## [v1.0.7] - 2026-12-02
+
+Peer list stability and anti-flicker release for **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **Eliminated Rapid Mac Peer Flickering on Android & Windows**: Isolated macOS BLE peer naming from incoming desktop mTLS sessions, scoped BLE-vs-LAN deduplication strictly to macOS peers, increased BLE keep-alive TTL and overflow verification grace, stabilized compose peer lists with keyed rows and diff-checked state emissions, and raised unicast discovery reply cooldowns to eliminate repetitive UDP ping-pong and UI re-layout churn.
+
+## [v1.0.6] - 2026-12-02
+
+Unicast-resilient LAN device discovery release for **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **Reliable Peer Discovery on Broadcast-Filtering Wi-Fi Routers**: Added automatic local subnet unicast discovery sweeps, direct unicast replies, and unicast keep-alives for known devices across macOS, Windows, and Android (skipping VPN and virtual adapters) so Windows, Mac, and Android stay reliably visible to one another even when routers or client-isolation settings drop UDP broadcasts.
+
+## [v1.0.5] - 2026-12-02
+
+Direct 5 GHz Windows transfer speed upgrade and instant macOS cancel propagation release for **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **Direct 5 GHz Upgrade for Windows ↔ Android & Windows ↔ macOS**: When devices sit on a crowded 2.4 GHz or low-rate router link, transfers of 4 MiB or larger automatically negotiate a temporary direct 5 GHz Wi-Fi Direct or Windows Mobile Hotspot link with mutual TLS pinning, seamless LAN fallback, and automatic Wi-Fi restoration once finished.
+* **Instant macOS Transfer Cancel Fix**: Cancelling a transfer on macOS now immediately aborts active sockets and honors fresh cancel timestamps on Android so declined or aborted transfers close cleanly right away instead of retrying or lingering on screen.
+
+## [v1.0.4] - 2026-12-02
+
+Cross-platform Windows/Android discovery, Android-to-Windows transfer reliability, and Windows I/O throughput release for **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **Android ↔ Windows Discovery Fix**: Bound Android LAN discovery beacons to the active Wi-Fi interface with directed IPv4 subnet broadcasts, triggered immediate discovery refreshes on bind and app resume, extended desktop peer TTL to 30 s, and added per-interface Windows adapter broadcasting so devices behind WSL, Hyper-V, or VPN virtual adapters stay visible.
+* **Android → Windows Transfer & Prompt Fix**: Fixed Android-to-Windows mutual TLS client-certificate authentication against Java 21, preserved pinned desktop fingerprints across file-picker pauses, added active Wi-Fi socket binding fallback, surfaced actionable failure messages on Android, brought the Windows receiver window and tray notification forward on incoming transfer prompts, and fixed a first-launch desktop settings initialization race.
+* **Windows ↔ Mac I/O Optimizations**: Upgraded Windows receive and send streaming pipelines to 1 MiB buffered I/O, reduced per-block allocation and progress-timer overhead, and wired proper desktop build version metadata.
+
+## [v1.0.3] - 2026-12-02
+
+Windows bundled runtime compatibility release for **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **Windows Java 21 Runtime Fix**: Upgraded the self-contained Windows x64 runtime bundled in `GlideDrop-Setup-v1.0.3.exe` and `GlideDrop-v1.0.3.exe` from Temurin 17 (class version 61.0) to **Temurin 21 LTS** (class version 65.0), resolving the startup/install `UnsupportedClassVersionError` on `com/kyant/backdrop` (compiled with Java 21 bytecode).
+* **Build-Time Bytecode Gate**: Added automated verification during Windows `.exe` packaging and desktop unit tests to assert that every bundled JVM class file is compatible with the embedded JRE (`<= 65.0`) before release.
+
+## [v1.0.2] - 2026-12-02
+
+Transport speed, Android-to-Mac 5 GHz connectivity, and website Liquid Glass upgrade release for **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **High-Speed 5 GHz Transfers (Zero Startup Stall)**: Eliminated the 2.7–4 s per-file Android storage-check stall on incoming transfers (`StatFs` fast path), restored 4 MiB TCP socket buffers across Android and macOS receivers, increased TLS streaming buffers, and prioritized hardware-accelerated TLS 1.3 AES-128-GCM (verified 500 MB in 5.39 s / up to 95.5 MB/s over 5 GHz Wi-Fi Direct).
+* **Android-to-Mac 5 GHz Connection Fix**: Fixed Android 5 GHz Wi-Fi Direct outgoing client socket binding when Android routes direct peer interfaces through local network tables without a `ConnectivityManager` `Network` object, restoring reliable bidirectional Android-to-Mac transfers while staying fail-closed off-subnet.
+* **WebGL Liquid Glass Website**: Upgraded the GlideDrop website with real WebGL shader glass refraction, chromatic aberration, Fresnel rim lighting, and interactive glass surfaces powered by `@ybouane/liquidglass`.
+
+## [v1.0.1] - 2026-12-02
+
+Visual, usability, and reliability polish release for **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **iOS 26/27 Liquid Glass UI**: Upgraded Android, Windows Desktop, and macOS apps to translucent Liquid Glass cards, floating navigation capsules, and luminous Day/Dark aurora backdrops powered by Kyant0 Backdrop, Compose Cupertino, and native macOS SwiftUI glass materials.
+* **Authentic SF Symbols & Controls**: Replaced custom icon vector paths with unified Cupertino SF Symbols across tabs and cards, switched toggles to native-styled Cupertino switches, and refreshed action squircles.
+* **Redesigned History Tab**: Floating glass search bar, glass filter pills, direction badges, and improved empty-state presentation in both Day and Dark themes.
+* **Accessibility, Contrast & Motion**: Tuned WCAG AA contrast on Day/Dark glass surfaces and destructive actions, removed duplicate switch accessibility nodes, and refined reduce-motion transitions.
+* **Security & Transport Stability**: Hardened transfer handling, proxy protections, concurrency guards, and cross-platform layout responsiveness.
+
+## [v1.0.0] - 2026-11-29
+
+First unified cross-platform `v1.0.0` release for **Android**, **macOS**, and **Windows**.
+
+### Highlights
+* **Cross-Platform Ecosystem**: Full bidirectional file, link, and text note sharing across Android 12+, macOS 13+ (Apple Silicon & Intel), and Windows 10/11 x64.
+* **High-Speed Core Engine**: Compiled native core transport on macOS alongside Kotlin Multiplatform shared UI and transfer support on Android and Windows.
+* **Multi-Device Discovery & Target Picker**: Simultaneous discovery across Android, macOS, and Windows devices with deterministic sorting and explicit destination selection when sending.
+* **Adaptive Desktop & Mobile UI**: Responsive widescreen two-pane layouts for macOS and Windows alongside streamlined mobile Send, Receive, History, and Settings screens.
+* **Windows Installers Included**: Added self-contained Windows Setup installer (`GlideDrop-Setup-v1.0.0.exe`) and standalone portable executable (`GlideDrop-v1.0.0.exe`) with bundled JRE 17 runtime.
+* **Direct Security & Reliability**: Ephemeral encryption, mutually pinned TLS connections, 6-digit verification codes, strict download safety checks, and automatic network restoration on macOS after direct transfers.
