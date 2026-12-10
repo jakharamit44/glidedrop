@@ -1,0 +1,63 @@
+<section class="page-section" id="benchmarks">
+  <div class="container">
+    <h2>Measured speeds and local tools</h2>
+    <p class="section-intro">
+      Recorded over 5 GHz direct peer-to-peer wireless streaming alongside optional macOS summary controls.
+    </p>
+
+    <div class="two-col">
+      <article class="glass-panel glass-card">
+        <h3>Measured 5 GHz direct throughput</h3>
+        <p class="text-sm" style="margin-bottom:14px">Device-to-device streaming between Android and macOS:</p>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Payload</th>
+                <th>Elapsed</th>
+                <th>Average speed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tnum">500 MB (Verified 5 GHz Test)</td>
+                <td class="tnum">5.39 s</td>
+                <td class="speed-val">764 Mbps peak</td>
+              </tr>
+              <tr>
+                <td class="tnum">1.50 GB (Video Clip)</td>
+                <td class="tnum">~15.2 s</td>
+                <td class="speed-val">~790 Mbps</td>
+              </tr>
+              <tr>
+                <td class="tnum">3.00 GB (1080p Film)</td>
+                <td class="tnum">~30.5 s</td>
+                <td class="speed-val">~787 Mbps</td>
+              </tr>
+              <tr>
+                <td class="tnum">10.0+ GB (Media Archive)</td>
+                <td class="tnum">~102.0 s</td>
+                <td class="speed-val">~784 Mbps</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="glass-panel glass-card stack-md">
+        <div>
+          <h3>Optional macOS summary sidecars</h3>
+          <p class="text-sm">Disabled by default. When enabled in macOS Settings, received files can write companion Markdown summaries locally or via an explicit user-configured API key.</p>
+        </div>
+        <div>
+          <h3>Offline OCR and Privacy Guard</h3>
+          <p class="text-sm">Local mode runs offline with Apple Vision OCR and optional Ollama models. Privacy Guard inspects filenames and contents to block .pem, .key, .env* files, SSH keys, and API tokens from cloud upload.</p>
+        </div>
+        <div>
+          <h3>Open-Core licensing</h3>
+          <p class="text-sm">Platform UI modules and docs are MIT-licensed, while compiled transport and cryptography packages follow the <a href="https://github.com/jakharamit44/glidedrop/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/jakharamit44/glidedrop/blob/main/SECURITY.md">Security Policy</a>.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
