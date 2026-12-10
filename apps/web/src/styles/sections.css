@@ -1,0 +1,338 @@
+/* Sections */
+.page-section {
+  padding: 60px 0;
+  scroll-margin-top: 76px;
+}
+
+#folders,
+#capabilities,
+#comparison,
+#benchmarks,
+#faq {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 440px;
+}
+
+.section-intro {
+  margin-bottom: 24px;
+}
+
+/* Downloads Hub */
+.download-hub {
+  border-radius: var(--radius-card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  contain: layout style;
+}
+
+.download-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.download-pane {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  min-width: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+.download-pane > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.download-pane.is-active {
+  display: flex;
+}
+
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+}
+
+.verify-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.verify-strip > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.verify-cmd {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0 0 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  overflow-x: auto;
+  vertical-align: middle;
+}
+
+.copy-btn {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+/* Capabilities Asymmetric Split + Grouped Glass Sheet */
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.split-layout > *,
+.two-col > * {
+  min-width: 0;
+}
+
+.split-sticky {
+  position: sticky;
+  top: 84px;
+}
+
+.grouped-sheet {
+  border-radius: var(--radius-card);
+  padding: 8px 22px;
+}
+
+.sheet-item {
+  padding: 18px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.sheet-item:first-child {
+  border-top: 0;
+}
+
+.sheet-item p {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Folder Spotlight */
+.folder-badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.folder-tree-card {
+  margin-top: 20px;
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+}
+
+.folder-tree-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.folder-tree-pre {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+  overflow-x: auto;
+}
+
+/* Comparison Table */
+.table-card {
+  width: 100%;
+  max-width: 100%;
+  border-radius: var(--radius-card);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--text-sm);
+}
+
+th, td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+}
+
+thead th {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr.row-highlight {
+  background: var(--accent-subtle);
+}
+
+.speed-val {
+  font-weight: 600;
+  color: var(--success-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Benchmarks Two-Column Grid */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.glass-panel {
+  border-radius: var(--radius-card);
+  padding: 22px;
+}
+
+.stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* FAQ Grouped Sheet */
+details.faq-item {
+  border-top: 1px solid var(--hairline);
+}
+
+details.faq-item:first-child {
+  border-top: 0;
+}
+
+details.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 0;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--accent-text);
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-spring);
+}
+
+details.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+details.faq-item p {
+  padding-bottom: 16px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+details.faq-item[open] p {
+  animation: faqReveal 220ms var(--ease-out);
+}
+
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--hairline);
+  padding: 28px 0 38px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-legal {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}

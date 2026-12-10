@@ -1,0 +1,138 @@
+import { bindTablistKeyboard } from './state';
+
+type StageTabKey = 'send' | 'receive' | 'history' | 'settings';
+
+export function initHeroStage(): void {
+  const dock = document.getElementById('stage-dock');
+  if (!dock) return;
+
+  const tabs = dock.querySelectorAll<HTMLElement>('[data-stage-tab]');
+  const subtitleEl = document.getElementById('stage-subtitle');
+  const subtitles: Record<StageTabKey, string> = {
+    send: '5 GHz P2P · Ready to share',
+    receive: 'BLE Discovery · Listening nearby',
+    history: 'Encrypted local transfer log',
+    settings: 'Preferences · Live page preview',
+  };
+  const panels: Record<StageTabKey, HTMLElement | null> = {
+    send: document.getElementById('stage-panel-send'),
+    receive: document.getElementById('stage-panel-receive'),
+    history: document.getElementById('stage-panel-history'),
+    settings: document.getElementById('stage-panel-settings'),
+  };
+
+  let activeKey: StageTabKey = 'send';
+  let activeIdx = 0;
+
+  function activateTab(tab: HTMLElement): void {
+    const key = tab.getAttribute('data-stage-tab') as StageTabKey | null;
+    const idx = parseInt(tab.getAttribute('data-idx') || '0', 10);
+    if (!key || !(key in panels) || key === activeKey) return;
+
+    const movingForward = idx > activeIdx;
+    const outgoingPanel = panels[activeKey];
+    const incomingPanel = panels[key];
+
+    dock?.style.setProperty('--tab-idx', String(idx));
+    tabs.forEach((t) => {
+      t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+    });
+
+    if (outgoingPanel) {
+      outgoingPanel.style.setProperty('--panel-exit-x', movingForward ? '-12px' : '12px');
+      outgoingPanel.classList.remove('is-active', 'enter-forward', 'enter-backward');
+      outgoingPanel.setAttribute('aria-hidden', 'true');
+      outgoingPanel.setAttribute('inert', '');
+    }
+
+    if (incomingPanel) {
+      incomingPanel.classList.remove('enter-forward', 'enter-backward');
+      incomingPanel.classList.add('is-active', movingForward ? 'enter-forward' : 'enter-backward');
+      incomingPanel.setAttribute('aria-hidden', 'false');
+      incomingPanel.removeAttribute('inert');
+    }
+
+    if (subtitleEl && subtitles[key]) {
+      subtitleEl.textContent = subtitles[key];
+    }
+
+    activeKey = key;
+    activeIdx = idx;
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => activateTab(tab));
+  });
+  bindTablistKeyboard(dock, '[data-stage-tab]');
+
+  const catTiles = document.querySelectorAll<HTMLElement>('.cat-tile[data-cat]');
+  const note = document.getElementById('stage-selection-note');
+  catTiles.forEach((tile) => {
+    tile.addEventListener('click', () => {
+      catTiles.forEach((t) => t.classList.toggle('is-picked', t === tile));
+      if (note) {
+        note.textContent = `Selected queue: ${tile.getAttribute('data-cat') || ''}`;
+      }
+    });
+  });
+
+  const approvalSeg = document.getElementById('approval-seg');
+  const approvalCopy = document.getElementById('approval-copy');
+  if (approvalSeg) {
+    const approvalBtns = approvalSeg.querySelectorAll<HTMLElement>('[data-approval]');
+    approvalBtns.forEach((btn, index) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-approval');
+        approvalSeg.style.setProperty('--idx', String(index));
+        approvalBtns.forEach((b) => {
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+        });
+        if (approvalCopy) {
+          approvalCopy.textContent = mode === 'auto'
+            ? 'Verified peers save directly to Downloads/GlideDrop.'
+            : 'Ask before saving incoming files to Downloads/GlideDrop.';
+        }
+      });
+    });
+    bindTablistKeyboard(approvalSeg, '[data-approval]');
+  }
+
+  const hFilterBtns = document.querySelectorAll<HTMLElement>('[data-hfilter]');
+  const hSearch = document.getElementById('history-search') as HTMLInputElement | null;
+  const hRows = Array.from(document.querySelectorAll<HTMLElement>('#history-list .transfer-row')).map((row) => ({
+    el: row,
+    dir: row.getAttribute('data-dir') || '',
+    hay: `${row.getAttribute('data-search') || ''} ${row.textContent || ''}`.toLowerCase(),
+  }));
+  const hEmpty = document.getElementById('history-empty');
+  let activeFilter = 'all';
+
+  function filterHistory(): void {
+    const q = hSearch ? hSearch.value.trim().toLowerCase() : '';
+    let visible = 0;
+    for (const item of hRows) {
+      const show = (activeFilter === 'all' || item.dir === activeFilter) && (!q || item.hay.includes(q));
+      item.el.hidden = !show;
+      if (show) visible += 1;
+    }
+    if (hEmpty) hEmpty.hidden = visible > 0;
+  }
+
+  hFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.getAttribute('data-hfilter') || 'all';
+      hFilterBtns.forEach((b) => {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      filterHistory();
+    });
+  });
+  hSearch?.addEventListener('input', filterHistory);
+
+  document.querySelectorAll<HTMLElement>('.cupertino-switch').forEach((sw) => {
+    sw.addEventListener('click', () => {
+      const checked = sw.getAttribute('aria-checked') === 'true';
+      sw.setAttribute('aria-checked', checked ? 'false' : 'true');
+    });
+  });
+}

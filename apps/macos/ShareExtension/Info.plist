@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleDisplayName</key>
+  <string>GlideDrop</string>
+  <key>CFBundleExecutable</key>
+  <string>GlideDropShare</string>
+  <key>CFBundleIdentifier</key>
+  <string>io.github.jakharamit44.glidedrop.mac.ShareExtension</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleName</key>
+  <string>GlideDrop</string>
+  <key>CFBundlePackageType</key>
+  <string>XPC!</string>
+  <key>CFBundleShortVersionString</key>
+  <string>__VERSION__</string>
+  <key>CFBundleVersion</key>
+  <string>__VERSION__</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>13.0</string>
+  <key>NSExtension</key>
+  <dict>
+    <key>NSExtensionAttributes</key>
+    <dict>
+      <key>NSExtensionActivationRule</key>
+      <dict>
+        <key>NSExtensionActivationSupportsFileWithMaxCount</key>
+        <integer>500</integer>
+        <key>NSExtensionActivationSupportsImageWithMaxCount</key>
+        <integer>500</integer>
+        <key>NSExtensionActivationSupportsMovieWithMaxCount</key>
+        <integer>500</integer>
+        <key>NSExtensionActivationSupportsWebURLWithMaxCount</key>
+        <integer>10</integer>
+      </dict>
+    </dict>
+    <key>NSExtensionPointIdentifier</key>
+    <string>com.apple.share-services</string>
+    <key>NSExtensionPrincipalClass</key>
+    <string>GlideDropShare.ShareViewController</string>
+  </dict>
+</dict>
+</plist>
