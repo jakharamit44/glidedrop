@@ -1,0 +1,78 @@
+---
+import { APP_VERSION, DOWNLOADS } from '../data/release';
+
+interface Props {
+  version?: string;
+}
+
+const { version = APP_VERSION } = Astro.props;
+---
+<section class="page-section" id="downloads">
+  <div class="container">
+    <h2 id="downloads-heading">Download GlideDrop v{version}</h2>
+    <p class="section-intro">
+      Installers and SHA-256 verification checksums are hosted on GitHub Releases. Pick your operating system below.
+    </p>
+
+    <div id="downloads-lg-root" class="lg-root downloads-lg-root">
+      <canvas id="downloads-lg-bg" class="lg-backdrop-canvas" aria-hidden="true"></canvas>
+
+      <div class="download-hub glass-card lg-el" id="downloads-hub-glass"
+        data-config='{"cornerRadius":28,"zRadius":26,"blurAmount":0.32,"refraction":0.54,"chromAberration":0.04,"fresnel":0.86,"edgeHighlight":0.16,"specular":0.18,"shadowOpacity":0.22,"tintStrength":0.04,"brightness":0.10}'>
+        <div class="download-controls">
+          <div class="seg-control" style="--cols:3;--idx:0" id="os-seg" role="tablist" aria-label="Operating system">
+            <span class="seg-lens" aria-hidden="true"></span>
+            <button class="seg-btn" id="os-tab-macos" type="button" role="tab" aria-selected="true" aria-controls="dl-pane-macos" data-os="macos" data-idx="0">macOS</button>
+            <button class="seg-btn" id="os-tab-android" type="button" role="tab" aria-selected="false" aria-controls="dl-pane-android" data-os="android" data-idx="1">Android</button>
+            <button class="seg-btn" id="os-tab-windows" type="button" role="tab" aria-selected="false" aria-controls="dl-pane-windows" data-os="windows" data-idx="2">Windows</button>
+          </div>
+          <span class="text-sm">All builds connect directly across platforms over local links.</span>
+        </div>
+
+        <div class="download-pane is-active" id="dl-pane-macos" role="tabpanel" aria-labelledby="os-tab-macos">
+          <div>
+            <h3>macOS 13 Ventura or newer (Apple Silicon &amp; Intel Universal)</h3>
+            <p class="text-sm">Installs the native SwiftUI menu bar app and desktop window directly into /Applications.</p>
+          </div>
+          <div class="download-actions">
+            <a id="dl-pkg-btn" class="btn-primary tnum" href={DOWNLOADS.pkgUrl}>{DOWNLOADS.pkgName} (Recommended)</a>
+            <a id="dl-dmg-btn" class="quiet-link tnum" href={DOWNLOADS.dmgUrl}>{DOWNLOADS.dmgName}</a>
+          </div>
+        </div>
+
+        <div class="download-pane" id="dl-pane-android" role="tabpanel" aria-labelledby="os-tab-android">
+          <div>
+            <h3>Android 12 or newer (API 31+, Universal APK)</h3>
+            <p class="text-sm">Includes Share Sheet integration, multi-device target selection, and optional Mac internet sharing.</p>
+          </div>
+          <div class="download-actions">
+            <a id="dl-apk-btn" class="btn-primary tnum" href={DOWNLOADS.apkUrl}>{DOWNLOADS.apkName}</a>
+          </div>
+        </div>
+
+        <div class="download-pane" id="dl-pane-windows" role="tabpanel" aria-labelledby="os-tab-windows">
+          <div>
+            <h3>Windows 10 / 11 (64-bit) with bundled runtime</h3>
+            <p class="text-sm">Self-contained setup installer and portable executable with no separate Java setup required.</p>
+          </div>
+          <div class="download-actions">
+            <a id="dl-win-setup-btn" class="btn-primary tnum" href={DOWNLOADS.winSetupUrl} data-win-setup={DOWNLOADS.winSetupName}>{DOWNLOADS.winSetupName}</a>
+            <a id="dl-win-port-btn" class="quiet-link tnum" href={DOWNLOADS.winPortableUrl}>{DOWNLOADS.winPortableName} (Portable)</a>
+          </div>
+        </div>
+
+        <div class="verify-strip">
+          <div class="text-sm">
+            <strong>Verify checksums</strong> against
+            <a id="note-sha-link" href={DOWNLOADS.checksumsUrl}>SHA256SUMS.txt</a>:
+            <code class="verify-cmd" id="gatekeeper-cmd">shasum -a 256 -c SHA256SUMS.txt</code>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span id="copy-status" class="text-sm" aria-live="polite"></span>
+            <button class="copy-btn glass-chrome" type="button" data-copy-target="gatekeeper-cmd">Copy verification command</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

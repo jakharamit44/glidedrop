@@ -1,0 +1,54 @@
+---
+import { APP_VERSION } from '../data/release';
+
+interface Props {
+  version?: string;
+}
+
+const { version = APP_VERSION } = Astro.props;
+---
+<section class="page-section" id="faq">
+  <div class="container">
+    <h2>Frequently asked questions</h2>
+    <p class="section-intro">Setup, transfer speeds, verification, and security details.</p>
+
+    <div class="grouped-sheet glass-card">
+      <details class="faq-item">
+        <summary>How do I send files between Android, Mac, and Windows without USB or cloud uploads?</summary>
+        <p>Install GlideDrop on both devices and open it. Nearby Android and macOS devices discover each other over Bluetooth Low Energy and open a direct 5 GHz encrypted transfer channel, while Windows, macOS, and Android share directly over your local network when connected.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does GlideDrop work in every direction across platforms?</summary>
+        <p>Yes. Every device acts as both sender and receiver, with explicit destination selection when multiple devices are online.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is there a file size limit or cloud upload?</summary>
+        <p>No file size limits and zero cloud servers. Multi-gigabyte videos and large archives stream straight from storage to storage.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I share files to a device that does not have GlideDrop installed?</summary>
+        <p>Yes. Stage your files and choose <strong>Share via Browser Link</strong> to open a QR code or link over Same Wi-Fi HTTPS (TLS 1.3) or the zero-knowledge Cloudflare Worker relay. Decryption keys stay in the URL fragment and decrypt strictly inside the browser via WebCrypto AES-256-GCM.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Will my Mac lose internet during direct wireless transfers?</summary>
+        <p>With internet sharing enabled in Android Settings, macOS temporarily keeps web connectivity active through your phone during direct transfers and restores your home Wi-Fi and proxy settings afterward.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How are transfers encrypted and protected against spoofing?</summary>
+        <p>Sessions use ephemeral encryption keys, pinned device identities, and a 6-digit verification code shown on both screens before accepting an unknown peer. Even when Auto-Accept is enabled on macOS for file payloads, Wi-Fi group joins still prompt for confirmation.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I send entire folders and subfolders directly?</summary>
+        <p>Yes. Pick or drag-and-drop full folders on Android, macOS, or Windows. GlideDrop streams up to 1,000,000 nested files across 64 subfolder levels (including empty subfolders) and recreates the exact 1:1 layout — saving every transfer straight to Downloads/GlideDrop (unpacked 1:1 folders up to 5,000 files, or a zero-compression .zip in Downloads/GlideDrop for huge 5,000+ file folders so your phone file manager sees it immediately).</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I handle macOS Gatekeeper warnings when installing?</summary>
+        <p>Verify <code id="faq-pkg-name">GlideDrop-v{version}.pkg</code> against <code>SHA256SUMS.txt</code> first, then open via System Settings, Privacy &amp; Security, Open Anyway for self-signed releases.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does the AI summary feature send private keys to the cloud?</summary>
+        <p>No. AI ingestion is off by default. When enabled, the Privacy Guard blocks <code>.pem</code>, <code>.key</code>, <code>.env*</code>, SSH keys, and files containing API tokens from cloud upload, and local mode runs offline via Apple Vision OCR and Ollama.</p>
+      </details>
+    </div>
+  </div>
+</section>
