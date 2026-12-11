@@ -1,0 +1,12 @@
+target/
+release/
+apps/kmp/
+apps/macos/
+crates/
+core/
+packages/
+workers/
+.gradle/
+apps/web/node_modules/
+apps/web/dist/
+apps/web/.astro/

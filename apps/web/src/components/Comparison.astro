@@ -1,0 +1,66 @@
+<section class="page-section" id="comparison">
+  <div class="container">
+    <h2>How GlideDrop compares</h2>
+    <p class="section-intro">
+      Network requirements, cable dependency, throughput, and file size behavior across common transfer methods.
+    </p>
+
+    <div class="table-card glass-card table-scroll" role="region" aria-label="Comparison of file transfer methods" tabindex="0">
+      <table>
+        <caption class="sr-only">Comparison of GlideDrop against common file transfer methods</caption>
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Same Wi-Fi needed</th>
+            <th scope="col">USB cable</th>
+            <th scope="col">Typical speed</th>
+            <th scope="col">File size cap</th>
+            <th scope="col">Platform notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight">
+            <th scope="row">GlideDrop</th>
+            <td data-label="Same Wi-Fi needed">Optional (Direct P2P or LAN)</td>
+            <td data-label="USB cable">No</td>
+            <td class="speed-val" data-label="Typical speed">~800 Mbps (5 GHz)</td>
+            <td data-label="File size cap">None</td>
+            <td data-label="Platform notes">Android, macOS, and Windows with 1:1 nested folder transfers &amp; zero cloud servers</td>
+          </tr>
+          <tr>
+            <th scope="row">LAN apps (LocalSend / PairDrop)</th>
+            <td data-label="Same Wi-Fi needed">Yes</td>
+            <td data-label="USB cable">No</td>
+            <td data-label="Typical speed">Varies by router</td>
+            <td data-label="File size cap">Memory bound on web clients</td>
+            <td data-label="Platform notes">Blocked on guest or office Wi-Fi with AP isolation</td>
+          </tr>
+          <tr>
+            <th scope="row">Quick Share</th>
+            <td data-label="Same Wi-Fi needed">No</td>
+            <td data-label="USB cable">No</td>
+            <td data-label="Typical speed">Fast on Android / Windows</td>
+            <td data-label="File size cap">None</td>
+            <td data-label="Platform notes">No official client for macOS</td>
+          </tr>
+          <tr>
+            <th scope="row">Android File Transfer / MTP</th>
+            <td data-label="Same Wi-Fi needed">No</td>
+            <td data-label="USB cable">Yes</td>
+            <td class="tnum" data-label="Typical speed">160 to 320 Mbps</td>
+            <td data-label="File size cap">None</td>
+            <td data-label="Platform notes">Requires USB cable; frequently stalls on large folders</td>
+          </tr>
+          <tr>
+            <th scope="row">Cloud Drive / Messengers</th>
+            <td data-label="Same Wi-Fi needed">Internet on both</td>
+            <td data-label="USB cable">No</td>
+            <td data-label="Typical speed">Upload bound</td>
+            <td class="tnum" data-label="File size cap">2 to 15 GB typical</td>
+            <td data-label="Platform notes">Uploads through remote servers and doubles bandwidth usage</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

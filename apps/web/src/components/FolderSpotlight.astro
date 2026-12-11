@@ -1,0 +1,54 @@
+---
+import { APP_VERSION } from '../data/release';
+
+interface Props {
+  version?: string;
+}
+
+const { version = APP_VERSION } = Astro.props;
+---
+<section class="page-section" id="folders">
+  <div class="container split-layout">
+    <div class="split-sticky">
+      <span class="folder-badge">New in v{version} · Flagship Feature</span>
+      <h2>Send entire folders. Keep every subfolder 1:1.</h2>
+      <p>
+        Zero zipping, zero flattened downloads, and no manual extraction. Pick or drop full directory trees up to 1,000,000 files and 64 nested subfolder levels across Android, macOS, and Windows.
+      </p>
+
+      <figure class="folder-tree-card glass-card">
+        <figcaption class="folder-tree-header">
+          <span>Sender</span>
+          <span>Receiver · Exact 1:1 Mirror</span>
+        </figcaption>
+        <pre class="folder-tree-pre">Project_Assets/
+├── design/
+│   └── hero.fig
+├── builds/android/
+│   └── app-release.apk
+├── media/raw/
+│   └── clip_01.mov
+└── empty_exports/</pre>
+      </figure>
+    </div>
+
+    <div class="grouped-sheet glass-card">
+      <article class="sheet-item">
+        <h3>Exact 1:1 folder &amp; subfolder recreation</h3>
+        <p>Preserves deeply nested folder paths and empty subfolders verbatim on arrival without archiving or flattening files into one directory.</p>
+      </article>
+      <article class="sheet-item">
+        <h3>Engineered for massive folders (up to 1,000,000 files · 64 levels)</h3>
+        <p>Coalesced 1 MiB streaming blocks and bounded write buffers sustain high throughput across 80,000+ small files with low constant memory usage.</p>
+      </article>
+      <article class="sheet-item">
+        <h3>Visible straight in Downloads/GlideDrop</h3>
+        <p>Every received file and folder goes directly into Downloads/GlideDrop so you can open it immediately in Samsung My Files, Google Files, or any file manager. Standard folders (up to 5,000 files) extract as 1:1 directories, and massive folders over 5,000 files stream at full speed into a zero-compression .zip ready to browse or extract in one tap.</p>
+      </article>
+      <article class="sheet-item">
+        <h3>Live file-count progress &amp; instant cancel cleanup</h3>
+        <p>Shows real-time file counts during dense small-file bursts and cleans up partial folders in the background immediately if cancelled.</p>
+      </article>
+    </div>
+  </div>
+</section>

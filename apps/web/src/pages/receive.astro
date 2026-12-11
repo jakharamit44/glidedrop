@@ -1,0 +1,238 @@
+---
+import { APP_VERSION } from '../data/release';
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss: ws://localhost:* ws://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <title>GlideDrop · Receive Files</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script is:inline>
+    (function () {
+      try {
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: var(--aurora-base);
+      display: grid;
+      place-items: center;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 2px;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      border-radius: var(--radius-card);
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--glass-row);
+      color: var(--text-secondary);
+      border: 1px solid var(--hairline);
+    }
+    .pill[data-tone="ok"] {
+      background: var(--success-subtle);
+      color: var(--success-text);
+    }
+    .pill[data-tone="err"] {
+      background: rgba(255, 69, 58, 0.16);
+      color: #c92a2a;
+    }
+    html[data-theme="dark"] .pill[data-tone="err"] {
+      color: #ff6961;
+    }
+    h1, .brand, .file-name {
+      color: var(--text-primary);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+    .files {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-row);
+      background: var(--glass-row);
+      border: 1px solid var(--hairline);
+    }
+    .file-info { min-width: 0; flex: 1; }
+    .file-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .file-size {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .row-btn, .primary-btn {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      transition: transform 0.14s var(--ease-spring), opacity 0.14s ease;
+    }
+    .row-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      background: var(--accent-subtle);
+      color: var(--accent-text);
+      flex-shrink: 0;
+    }
+    .primary-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .primary-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .progress-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: var(--radius-row);
+      background: var(--glass-row);
+      border: 1px solid var(--hairline);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--glass-track);
+      overflow: hidden;
+    }
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.12s linear;
+    }
+    .err-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-row);
+      background: rgba(255, 69, 58, 0.14);
+      border: 1px solid rgba(255, 69, 58, 0.35);
+      color: #c92a2a;
+      font-size: var(--text-sm);
+    }
+    html[data-theme="dark"] .err-box {
+      color: #ff6961;
+    }
+    @media (max-width: 420px) {
+      .card { padding: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .row-btn, .primary-btn, .bar { transition-duration: 0.01ms !important; }
+    }
+    .foot {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <div class="brand">GlideDrop</div>
+      <div id="status-pill" class="pill" role="status" aria-live="polite"><span id="status-text">Initializing…</span></div>
+    </div>
+    <div>
+      <h1>Encrypted Browser Receive</h1>
+      <p id="sender-label" class="sub">Verifying share link key locally in your browser…</p>
+    </div>
+
+    <div id="error-banner" class="err-box" role="alert" hidden></div>
+    <div id="file-list" class="files"></div>
+
+    <div id="progress-wrap" class="progress-box" hidden>
+      <div class="progress-meta">
+        <span id="progress-label" aria-live="polite">Waiting…</span>
+        <span id="progress-speed">0.0 Mbps</span>
+      </div>
+      <div class="track"><div id="progress-bar" class="bar"></div></div>
+    </div>
+
+    <button id="download-all-btn" type="button" class="primary-btn" hidden>Download</button>
+    <div class="foot">GlideDrop v{APP_VERSION} · Decrypted in-browser via WebCrypto AES-256-GCM</div>
+  </main>
+  <script>
+    import '../scripts/receive.ts';
+  </script>
+</body>
+</html>

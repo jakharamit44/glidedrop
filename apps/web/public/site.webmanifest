@@ -1,0 +1,21 @@
+{
+  "name": "GlideDrop",
+  "short_name": "GlideDrop",
+  "description": "Direct peer-to-peer file and folder transfer across Android, macOS, and Windows without cloud uploads or file size limits.",
+  "start_url": "/glidedrop/",
+  "display": "standalone",
+  "background_color": "#0B132B",
+  "theme_color": "#0B132B",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
