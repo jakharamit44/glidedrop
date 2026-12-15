@@ -1,0 +1,21 @@
+{
+  "name": "GlideDrop",
+  "short_name": "GlideDrop",
+  "description": "Direct file and 1:1 folder transfers across Android, macOS, and Windows over 5 GHz P2P, Same Wi-Fi, USB cable, BLE, and E2EE browser links.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0B132B",
+  "theme_color": "#0B132B",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
