@@ -1,0 +1,133 @@
+name: Quality checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      has_core: ${{ steps.check.outputs.has_core }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Detect private core workspace
+        id: check
+        run: |
+          if [ -f Cargo.toml ] && [ -d core ]; then
+            echo "has_core=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_core=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Check, test, and build web app
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm test
+          npm run check
+          npm run build
+
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: workers/glidedrop-relay/package-lock.json
+      - name: Check and test relay
+        working-directory: workers/glidedrop-relay
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+
+  rust:
+    needs: detect
+    if: needs.detect.outputs.has_core == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Cache Rust artifacts
+        uses: Swatinem/rust-cache@v2
+      - name: Test Rust workspace
+        run: cargo test --locked --workspace
+      - name: Lint Rust workspace
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+
+  kmp:
+    needs: detect
+    if: needs.detect.outputs.has_core == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-root-directory: apps/kmp
+      - name: Run Android unit tests
+        working-directory: apps/kmp
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
+
+  macos:
+    needs: detect
+    if: needs.detect.outputs.has_core == 'true'
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-root-directory: apps/kmp
+      - name: Build native JNI library for desktop tests
+        run: cargo build --release --locked -p glidedrop-jni
+      - name: Run JVM and desktop tests
+        working-directory: apps/kmp
+        env:
+          GLIDEDROP_JNI_LIB: ${{ github.workspace }}/target/release/libglidedrop_jni.dylib
+        run: ./gradlew :core-jvm:jvmTest :shared:desktopTest --no-daemon
+      - name: Run macOS compile and tests
+        run: make test-macos

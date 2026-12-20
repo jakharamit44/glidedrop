@@ -1,0 +1,98 @@
+name: "CodeQL"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: java-kotlin
+            os: ubuntu-latest
+            build-mode: manual
+          - language: javascript-typescript
+            os: ubuntu-latest
+            build-mode: none
+          - language: swift
+            os: macos-latest
+            build-mode: manual
+          - language: python
+            os: ubuntu-latest
+            build-mode: none
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect core workspace
+        id: core
+        run: |
+          if [ -d core ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up JDK 21 (Android)
+        if: matrix.language == 'java-kotlin' && steps.core.outputs.present == 'true'
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set up Android SDK
+        if: matrix.language == 'java-kotlin' && steps.core.outputs.present == 'true'
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle (Android / KMP)
+        if: matrix.language == 'java-kotlin' && steps.core.outputs.present == 'true'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-root-directory: apps/kmp
+
+      - name: Initialize CodeQL
+        if: matrix.language != 'java-kotlin' || steps.core.outputs.present == 'true'
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+
+      # Manual build for Android / KMP (Kotlin / Java) without cached skips or compiler daemon
+      - name: Build Android (Gradle)
+        if: matrix.language == 'java-kotlin' && steps.core.outputs.present == 'true'
+        working-directory: apps/kmp
+        run: |
+          chmod +x gradlew
+          ./gradlew clean compileDebugKotlin --no-daemon --no-build-cache --no-configuration-cache -Dkotlin.compiler.execution.strategy=in-process
+
+      # Fast unoptimized Swift build for CodeQL extraction (no LLVM -O or app bundle signing)
+      - name: Build macOS (Swift)
+        if: matrix.language == 'swift'
+        working-directory: apps/macos/Sources
+        run: |
+          xcrun swiftc -Onone glidedrop-daemon.swift ProtocolPickerSheet.swift BrowserShareMac.swift AppUpdateMac.swift -o "${RUNNER_TEMP:-/tmp}/glidedrop-daemon"
+          xcrun swiftc -warnings-as-errors -application-extension -target arm64-apple-macos13.0 -typecheck ../ShareExtension/ShareViewController.swift
+
+      - name: Perform CodeQL Analysis
+        if: matrix.language != 'java-kotlin' || steps.core.outputs.present == 'true'
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"
