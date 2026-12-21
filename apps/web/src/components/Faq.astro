@@ -1,0 +1,66 @@
+---
+import { APP_VERSION } from '../data/release';
+
+interface Props {
+  version?: string;
+}
+
+const { version = APP_VERSION } = Astro.props;
+---
+<section class="page-section" id="faq">
+  <div class="container">
+    <h2>Frequently asked questions</h2>
+    <p class="section-intro">Setup, transport protocols, verification, and security details.</p>
+
+    <div class="grouped-sheet glass-card">
+      <details class="faq-item">
+        <summary>How do I send files between Android, Mac, and Windows without cloud uploads?</summary>
+        <p>Install GlideDrop on both devices and open it. Devices discover peers via BLE, Same Wi-Fi mDNS with /24 unicast sweeps, or USB cable (NCM/RNDIS and ADB loopback ports 52389/52390), and the Live 3D Protocol Picker selects the fastest route across Direct 5 GHz P2P (including Windows Wi-Fi Direct), Same Wi-Fi, USB, or BLE.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does GlideDrop work in every direction across platforms?</summary>
+        <p>Yes. Every device acts as both sender and receiver, with explicit destination selection when multiple devices are online.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is there a file size limit or cloud upload?</summary>
+        <p>No file size limits and zero cloud servers. Multi-gigabyte videos and large archives stream straight from storage to storage with chunk-level 2 MiB resume.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I share files to a device that does not have GlideDrop installed?</summary>
+        <p>Yes. Stage your files and choose <strong>Share via Browser Link</strong> to open a QR code or link over Same Wi-Fi HTTPS (TLS 1.3) or the Cloudflare Zero-Knowledge E2EE Relay. Keys stay in the URL fragment, decrypt inside the browser via WebCrypto AES-256-GCM with domain-separated SHA-256 subkeys, support an optional PBKDF2-HMAC-SHA256 PIN (100,000 iterations, 5-attempt lockout), and remain active in a background-safe Browser Link Active banner.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Will my Mac lose internet during direct wireless transfers?</summary>
+        <p>With internet sharing enabled in Android Settings, the cellular-first Mac Internet Sharing Proxy routes web traffic through your phone with 3-second Wi-Fi failover during direct transfers and restores your home Wi-Fi and proxy settings afterward.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How are transfers encrypted and protected against spoofing?</summary>
+        <p>Sessions use ephemeral encryption keys, pinned device identities, and a 6-digit verification code shown on both screens before accepting an unknown peer. Even when Auto-Accept is enabled on macOS for file payloads, Wi-Fi group joins still prompt for confirmation.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I send entire folders and subfolders directly?</summary>
+        <p>Yes. Pick or drag-and-drop full folders on Android, macOS, or Windows. GlideDrop streams up to 1,000,000 nested files across 64 subfolder levels (including empty subfolders) and writes directly to Downloads/GlideDrop (unpacked 1:1 folders up to 5,000 files, or a zero-compression .zip above 5,000 files on Android so file managers display it immediately).</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I handle macOS Gatekeeper warnings when installing?</summary>
+        <p>Verify <code id="faq-pkg-name">GlideDrop-v{version}.pkg</code> against <code>SHA256SUMS.txt</code> from the official GitHub Release first. Community macOS builds are ad-hoc (self-signed); open via System Settings, Privacy &amp; Security, Open Anyway.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I send files directly to Quick Share or LocalSend devices?</summary>
+        <p>Yes. GlideDrop supports native Quick Share (UKEY2 encryption and 4-digit pairing PIN over Same Wi-Fi mDNS across Android, macOS, and Windows, plus BLE GATT <code>0xFEF3</code>, Bluetooth RFCOMM, and Hotspot BWU on Android) and LocalSend v2.1 (HTTPS with TLS certificate fingerprint pinning and optional PIN).</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does the built-in Rust File Explorer work across platforms?</summary>
+        <p>Open the <strong>Files</strong> tab on Android, macOS, or Windows to browse local folders and drives, run parallel streaming fuzzy search with <em>This folder</em> or <em>All roots</em> (overlapping roots are pruned automatically), preview or open files, create folders, rename or delete safely, and send selected items directly over nearby transports or Browser Links. On Android, granting All Files Access unlocks full native Rust browsing; otherwise it falls back cleanly to MediaStore and the System Picker.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do in-app updates verify downloaded packages?</summary>
+        <p>When auto-check is enabled in Settings, GlideDrop checks GitHub Releases for newer versions and verifies downloaded installers and packages against <code>SHA256SUMS.txt</code> before installing.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does the optional summary feature send private keys to the cloud?</summary>
+        <p>No. Optional summary generation is off by default. When enabled, Privacy Guard blocks <code>.pem</code>, <code>.key</code>, <code>.env*</code>, SSH keys, and files containing API tokens from cloud upload, and local mode runs offline via Apple Vision OCR and Ollama.</p>
+      </details>
+    </div>
+  </div>
+</section>
