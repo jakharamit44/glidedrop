@@ -1,0 +1,23 @@
+---
+import { APP_VERSION } from '../data/release';
+
+interface Props {
+  version?: string;
+}
+
+const { version = APP_VERSION } = Astro.props;
+---
+<footer>
+  <div class="container footer-grid">
+    <div id="footer-version-text">GlideDrop v{version} · Open-Core Dual License</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="https://github.com/jakharamit44/glidedrop">GitHub</a>
+      <a href="https://github.com/jakharamit44/glidedrop/releases">Releases</a>
+      <a href="https://github.com/jakharamit44/glidedrop/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/jakharamit44/glidedrop/blob/main/CONTRIBUTING.md">Contributing</a>
+    </nav>
+  </div>
+  <div class="container footer-legal">
+    <p>AirDrop and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android and Quick Share are trademarks of Google LLC. Windows is a trademark of Microsoft Corporation. GlideDrop is an independent project and is not affiliated with, endorsed by, or sponsored by Apple Inc., Google LLC, or Microsoft Corporation.</p>
+  </div>
+</footer>

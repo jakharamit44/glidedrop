@@ -1,0 +1,39 @@
+name = "glidedrop-relay"
+main = "src/index.ts"
+compatibility_date = "2026-04-01"
+
+# Production hardening: disable public *.workers.dev once routed behind a proxied
+# custom domain with Cloudflare WAF in front so CF-Connecting-IP is unforgeable.
+# workers_dev = false
+# routes = [{ pattern = "relay.example.com/*", zone_name = "example.com" }]
+#
+# Required production secret (set via `npx wrangler secret put SOURCE_HASH_KEY`):
+# SOURCE_HASH_KEY = <32+ random hex/base64 bytes for HMAC-SHA256 source IP bucketing>
+
+# Cloudflare Free plan enforces a fixed 10 ms CPU limit and rejects explicit
+# [limits] blocks (API code 100328). Uncomment on Workers Paid plans.
+# [limits]
+# cpu_ms = 10
+
+[observability]
+enabled = false
+
+# Optional edge rate limiter (zero Durable Object cost when bound):
+# [[ratelimits]]
+# name = "RELAY_RATE_LIMITER"
+# namespace_id = "1001"
+# simple = { limit = 20, period = 10 }
+
+[durable_objects]
+bindings = [
+  { name = "RELAY_ROOM", class_name = "RelayRoom" },
+  { name = "RELAY_ADMISSION", class_name = "RelayAdmission" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RelayRoom"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["RelayAdmission"]
