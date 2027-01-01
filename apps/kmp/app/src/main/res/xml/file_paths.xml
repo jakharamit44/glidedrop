@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path name="glidedrop_downloads" path="Download/GlideDrop/" />
+    <external-path name="external_storage" path="." />
+    <cache-path name="glidedrop_updates" path="updates/" />
+    <cache-path name="glidedrop_qr" path="qr/" />
+</paths>
